@@ -72,12 +72,27 @@ function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
-          <p>© {CURRENT_YEAR} TechStart Basic IT &amp; Coding Course. All rights reserved.</p>
-          <p>
-            Designed by{' '}
-            <span className="font-semibold text-sky-400">Kunal Pol</span>
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 sm:flex-row">
+          <p className="text-xs text-slate-400">
+            © {CURRENT_YEAR} TechStart Basic IT &amp; Coding Course. All rights reserved.
           </p>
+
+          <a
+            href="https://github.com/polkunal22"
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-2.5 rounded-2xl border border-sky-400/40 bg-gradient-to-r from-indigo-500/20 via-sky-500/20 to-emerald-500/20 px-5 py-2.5 shadow-lg shadow-indigo-500/20 backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-sky-300/70 hover:shadow-sky-500/30"
+          >
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-sky-400 text-white shadow-sm">
+              <Icon name="sparkles" className="h-4 w-4" />
+            </span>
+            <span className="text-sm font-bold text-slate-200">
+              Designed by{' '}
+              <span className="bg-gradient-to-r from-sky-300 via-white to-emerald-300 bg-clip-text text-base font-extrabold tracking-wide text-transparent sm:text-lg">
+                Kunal Pol
+              </span>
+            </span>
+          </a>
         </div>
       </div>
     </footer>
