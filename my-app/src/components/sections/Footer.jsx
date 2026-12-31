@@ -14,11 +14,11 @@ function Footer() {
         <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <a href="#home" className="inline-flex items-center gap-2.5 text-white">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white shadow-md shadow-indigo-500/25">
                 <Icon name="desktop" className="h-5 w-5" />
               </span>
               <span className="text-lg font-extrabold tracking-tight">
-                Tech<span className="text-indigo-400">Start</span> Basic IT
+                Tech<span className="text-sky-400">Start</span> Basic IT
               </span>
             </a>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
@@ -72,9 +72,12 @@ function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row">
-          <p>© {CURRENT_YEAR} TechStart Basic IT Course. Built with React &amp; Tailwind CSS.</p>
-          <p>Made for Students · Modular &amp; Reusable Components</p>
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
+          <p>© {CURRENT_YEAR} TechStart Basic IT &amp; Coding Course. All rights reserved.</p>
+          <p>
+            Designed by{' '}
+            <span className="font-semibold text-sky-400">Kunal Pol</span>
+          </p>
         </div>
       </div>
     </footer>
