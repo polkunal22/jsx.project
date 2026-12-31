@@ -89,7 +89,7 @@ function Hero({
               </div>
               <div className="rounded-2xl bg-slate-50 p-4">
                 <p className="text-xs font-medium text-slate-500">
-                  Lessons Done
+                  Topics Checked
                 </p>
                 <p className="mt-1 text-2xl font-extrabold text-indigo-600">
                   {completedLessonsCount}{' '}

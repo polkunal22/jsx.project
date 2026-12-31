@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NAV_LINKS } from '../../data/courseData'
 import Button from '../ui/Button'
 import Icon from '../ui/Icon'
@@ -6,6 +6,17 @@ import Icon from '../ui/Icon'
 function Navbar({ enrolledCount = 0, onOpenDrawer }) {
   const [activeLink, setActiveLink] = useState('Home')
   const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const match = NAV_LINKS.find((item) => item.href === window.location.hash)
+      if (match) setActiveLink(match.label)
+    }
+
+    syncFromHash()
+    window.addEventListener('hashchange', syncFromHash)
+    return () => window.removeEventListener('hashchange', syncFromHash)
+  }, [])
 
   const handleLinkClick = (label) => {
     setActiveLink(label)

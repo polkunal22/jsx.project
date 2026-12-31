@@ -69,14 +69,15 @@ function App() {
   }
 
   const handleToggleLesson = (lessonId, courseId) => {
-    setCompletedLessons((prev) => {
-      const alreadyDone = prev.includes(lessonId)
-      return alreadyDone
-        ? prev.filter((id) => id !== lessonId)
-        : [...prev, lessonId]
-    })
+    const isCompleting = !completedLessons.includes(lessonId)
 
-    if (courseId) {
+    setCompletedLessons((prev) =>
+      prev.includes(lessonId)
+        ? prev.filter((id) => id !== lessonId)
+        : [...prev, lessonId],
+    )
+
+    if (isCompleting && courseId) {
       setEnrolledIds((prev) =>
         prev.includes(courseId) ? prev : [...prev, courseId],
       )

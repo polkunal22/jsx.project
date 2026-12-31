@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import Badge from './ui/Badge'
 import Button from './ui/Button'
 import Icon from './ui/Icon'
@@ -10,6 +11,23 @@ function CourseModal({
   onToggleEnroll,
   onToggleLesson,
 }) {
+  useEffect(() => {
+    if (!course) return undefined
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose()
+    }
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [course, onClose])
+
   if (!course) return null
 
   const completedInCourse = course.lessons.filter((lesson) =>

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import Badge from './ui/Badge'
 import Button from './ui/Button'
 
@@ -10,6 +11,23 @@ function EnrolledDrawer({
   onOpenSyllabus,
   onRemoveCourse,
 }) {
+  useEffect(() => {
+    if (!isOpen) return undefined
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose()
+    }
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isOpen, onClose])
+
   if (!isOpen) return null
 
   const enrolledCourses = courses.filter((course) =>
