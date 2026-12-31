@@ -14,6 +14,7 @@ import { COURSES } from './data/courseData'
 
 const ENROLLED_STORAGE_KEY = 'techstart_enrolled_courses'
 const LESSONS_STORAGE_KEY = 'techstart_completed_lessons'
+const QUIZZES_STORAGE_KEY = 'techstart_quiz_scores'
 
 function readStoredArray(key, fallback) {
   try {
@@ -26,6 +27,19 @@ function readStoredArray(key, fallback) {
   }
 }
 
+function readStoredObject(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key)
+    if (!raw) return fallback
+    const parsed = JSON.parse(raw)
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? parsed
+      : fallback
+  } catch {
+    return fallback
+  }
+}
+
 function App() {
   const [enrolledIds, setEnrolledIds] = useState(() =>
     readStoredArray(ENROLLED_STORAGE_KEY, ['computer-fundamentals']),
@@ -33,8 +47,14 @@ function App() {
   const [completedLessons, setCompletedLessons] = useState(() =>
     readStoredArray(LESSONS_STORAGE_KEY, ['cf-1']),
   )
-  const [activeCourse, setActiveCourse] = useState(null)
+  const [quizScores, setQuizScores] = useState(() =>
+    readStoredObject(QUIZZES_STORAGE_KEY, {}),
+  )
+  const [activeCourseId, setActiveCourseId] = useState(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
+
+  const activeCourse =
+    COURSES.find((course) => course.id === activeCourseId) ?? null
 
   useEffect(() => {
     try {
@@ -54,6 +74,14 @@ function App() {
       // Ignore storage errors in restricted environments
     }
   }, [completedLessons])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(QUIZZES_STORAGE_KEY, JSON.stringify(quizScores))
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }, [quizScores])
 
   const totalLessonsCount = COURSES.reduce(
     (sum, course) => sum + course.lessons.length,
@@ -84,6 +112,28 @@ function App() {
     }
   }
 
+  const handleSaveQuizResult = (lessonId, courseId, score, total) => {
+    setQuizScores((prev) => {
+      const existing = prev[lessonId]
+      const bestScore = existing ? Math.max(existing.bestScore, score) : score
+      return {
+        ...prev,
+        [lessonId]: { bestScore, total },
+      }
+    })
+
+    if (score >= Math.ceil(total * 0.66)) {
+      setCompletedLessons((prev) =>
+        prev.includes(lessonId) ? prev : [...prev, lessonId],
+      )
+      if (courseId) {
+        setEnrolledIds((prev) =>
+          prev.includes(courseId) ? prev : [...prev, courseId],
+        )
+      }
+    }
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <Navbar
@@ -107,7 +157,7 @@ function App() {
           enrolledIds={enrolledIds}
           completedLessons={completedLessons}
           onToggleEnroll={handleToggleEnroll}
-          onOpenSyllabus={(course) => setActiveCourse(course)}
+          onOpenSyllabus={(course) => setActiveCourseId(course.id)}
         />
 
         <RoadmapSection />
@@ -122,13 +172,15 @@ function App() {
       <Footer />
 
       <CourseModal
-        key={activeCourse?.id ?? 'closed'}
+        key={activeCourseId ?? 'closed'}
         course={activeCourse}
         isEnrolled={activeCourse ? enrolledIds.includes(activeCourse.id) : false}
         completedLessons={completedLessons}
-        onClose={() => setActiveCourse(null)}
+        quizScores={quizScores}
+        onClose={() => setActiveCourseId(null)}
         onToggleEnroll={handleToggleEnroll}
         onToggleLesson={handleToggleLesson}
+        onSaveQuizResult={handleSaveQuizResult}
       />
 
       <EnrolledDrawer
@@ -137,7 +189,7 @@ function App() {
         enrolledIds={enrolledIds}
         completedLessons={completedLessons}
         onClose={() => setDrawerOpen(false)}
-        onOpenSyllabus={(course) => setActiveCourse(course)}
+        onOpenSyllabus={(course) => setActiveCourseId(course.id)}
         onRemoveCourse={handleToggleEnroll}
       />
     </div>

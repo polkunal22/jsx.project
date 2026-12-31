@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { TOPIC_QUIZZES } from '../data/topicQuizzes'
 import Badge from './ui/Badge'
 import Button from './ui/Button'
 import Icon from './ui/Icon'
@@ -8,9 +9,11 @@ function CourseModal({
   course,
   isEnrolled,
   completedLessons,
+  quizScores = {},
   onClose,
   onToggleEnroll,
   onToggleLesson,
+  onSaveQuizResult,
 }) {
   const [expandedLessonIds, setExpandedLessonIds] = useState(() =>
     course?.lessons?.[0] ? [course.lessons[0].id] : [],
@@ -38,6 +41,10 @@ function CourseModal({
   const completedInCourse = course.lessons.filter((lesson) =>
     completedLessons.includes(lesson.id),
   ).length
+  const quizzesPassed = course.lessons.filter((lesson) => {
+    const res = quizScores[lesson.id]
+    return res && res.bestScore >= Math.ceil(res.total * 0.66)
+  }).length
   const progress = Math.round((completedInCourse / course.lessons.length) * 100)
   const allExpanded = expandedLessonIds.length === course.lessons.length
 
@@ -76,6 +83,9 @@ function CourseModal({
               <div className="mb-1.5 flex flex-wrap gap-1.5">
                 <Badge color={course.badgeColor}>{course.category}</Badge>
                 <Badge color="slate">{course.duration}</Badge>
+                <Badge color="emerald">
+                  Quizzes Passed: {quizzesPassed}/{course.lessons.length}
+                </Badge>
               </div>
               <h3
                 id="course-modal-title"
@@ -133,10 +143,10 @@ function CourseModal({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h4 className="text-sm font-bold text-slate-900">
-                  Core Syllabus Topics
+                  Core Syllabus Topics &amp; MCQ Tests
                 </h4>
                 <p className="text-xs text-slate-500">
-                  Click any topic to read its explanation, or check the box to track progress.
+                  Click any topic to read its explanation and take its 3-question MCQ quiz.
                 </p>
               </div>
               <button
@@ -154,10 +164,15 @@ function CourseModal({
                   key={lesson.id}
                   index={idx}
                   lesson={lesson}
+                  quizQuestions={TOPIC_QUIZZES[lesson.id] || []}
+                  quizResult={quizScores[lesson.id]}
                   isDone={completedLessons.includes(lesson.id)}
                   isExpanded={expandedLessonIds.includes(lesson.id)}
                   onToggleExpand={() => handleToggleExpand(lesson.id)}
                   onToggleComplete={() => onToggleLesson(lesson.id, course.id)}
+                  onQuizSubmit={(score, total) =>
+                    onSaveQuizResult(lesson.id, course.id, score, total)
+                  }
                 />
               ))}
             </ul>
