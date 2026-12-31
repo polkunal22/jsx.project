@@ -1,4 +1,4 @@
-import { BACKGROUND_THEMES } from './InteractiveBackground'
+import { BACKGROUND_THEMES } from '../../data/backgroundThemes'
 
 const THEME_LIST = Object.values(BACKGROUND_THEMES)
 

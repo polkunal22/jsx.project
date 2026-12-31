@@ -1,40 +1,5 @@
 import { useEffect, useRef } from 'react'
-
-export const BACKGROUND_THEMES = {
-  aurora: {
-    id: 'aurora',
-    label: 'Aurora',
-    swatch: 'from-violet-500 via-fuchsia-500 to-cyan-400',
-    base: 'bg-[#06071a]',
-    ribbon1: 'from-violet-600/55 via-indigo-500/45 to-cyan-400/40',
-    ribbon2: 'from-fuchsia-600/45 via-rose-500/35 to-purple-600/40',
-    ribbon3: 'from-cyan-400/45 via-sky-500/35 to-emerald-400/40',
-    ribbon4: 'from-indigo-500/35 via-blue-500/30 to-teal-400/35',
-    spotlight: 'rgba(56, 189, 248, 0.16)',
-  },
-  ocean: {
-    id: 'ocean',
-    label: 'Ocean',
-    swatch: 'from-cyan-400 via-teal-400 to-blue-600',
-    base: 'bg-[#03111c]',
-    ribbon1: 'from-cyan-500/50 via-teal-400/45 to-emerald-400/40',
-    ribbon2: 'from-blue-600/50 via-sky-500/40 to-cyan-300/35',
-    ribbon3: 'from-emerald-400/40 via-teal-500/35 to-sky-500/40',
-    ribbon4: 'from-indigo-500/35 via-sky-500/35 to-cyan-300/35',
-    spotlight: 'rgba(45, 212, 191, 0.16)',
-  },
-  sunset: {
-    id: 'sunset',
-    label: 'Sunset',
-    swatch: 'from-amber-400 via-rose-500 to-purple-600',
-    base: 'bg-[#120618]',
-    ribbon1: 'from-rose-500/50 via-orange-500/40 to-amber-400/40',
-    ribbon2: 'from-purple-600/55 via-fuchsia-500/45 to-pink-500/40',
-    ribbon3: 'from-amber-400/40 via-rose-500/35 to-violet-600/40',
-    ribbon4: 'from-fuchsia-500/35 via-pink-500/30 to-orange-400/30',
-    spotlight: 'rgba(251, 113, 133, 0.17)',
-  },
-}
+import { BACKGROUND_THEMES } from '../../data/backgroundThemes'
 
 const SPARKLE_NODES = [
   { id: 's1', top: '9%', left: '12%', size: 'h-1.5 w-1.5', delay: '0s' },

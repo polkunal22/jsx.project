@@ -10,9 +10,8 @@ import Navbar from './components/sections/Navbar'
 import RoadmapSection from './components/sections/RoadmapSection'
 import StatsSection from './components/sections/StatsSection'
 import TestimonialsSection from './components/sections/TestimonialsSection'
-import InteractiveBackground, {
-  BACKGROUND_THEMES,
-} from './components/ui/InteractiveBackground'
+import InteractiveBackground from './components/ui/InteractiveBackground'
+import { BACKGROUND_THEMES } from './data/backgroundThemes'
 import { COURSES } from './data/courseData'
 
 const ENROLLED_STORAGE_KEY = 'techstart_enrolled_courses'
