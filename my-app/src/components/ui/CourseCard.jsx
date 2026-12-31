@@ -31,7 +31,7 @@ function CourseCard({
   const progressPercent = Math.round((completedCount / totalPreviewLessons) * 100)
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-slate-900/75 p-6 shadow-lg shadow-slate-950/40 backdrop-blur-md transition-all duration-200 hover:-translate-y-1.5 hover:border-sky-400/45 hover:bg-slate-900/95 hover:shadow-xl hover:shadow-indigo-500/15">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/16 bg-slate-950/50 p-6 shadow-xl shadow-black/30 backdrop-blur-2xl transition-all duration-200 hover:-translate-y-1.5 hover:border-cyan-300/50 hover:bg-slate-950/70 hover:shadow-2xl hover:shadow-indigo-500/20">
       <div
         aria-hidden="true"
         className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r opacity-75 transition-opacity group-hover:opacity-100 ${TOP_ACCENT_CLASSES[course.badgeColor] || TOP_ACCENT_CLASSES.indigo}`}

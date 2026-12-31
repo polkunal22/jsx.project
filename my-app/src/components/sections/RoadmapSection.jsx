@@ -1,5 +1,4 @@
 import { ROADMAP_STEPS } from '../../data/courseData'
-import BackgroundDecor from '../ui/BackgroundDecor'
 import RoadmapStepCard from '../ui/RoadmapStepCard'
 import SectionHeading from '../ui/SectionHeading'
 
@@ -7,14 +6,13 @@ function RoadmapSection() {
   return (
     <section
       id="roadmap"
-      className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 py-16 text-white sm:py-24"
+      className="relative border-y border-white/10 bg-slate-950/30 py-16 text-white backdrop-blur-[2px] sm:py-24"
     >
-      <BackgroundDecor variant="dark" />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="8-Week Learning Path"
           title="Step-by-Step Student Roadmap"
-          subtitle="Follow this recommended sequence to go from complete beginner to confident computer and web user."
+          subtitle="Follow this recommended sequence to go from complete beginner to confident computer and coding student."
           theme="dark"
         />
 

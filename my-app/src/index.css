@@ -6,16 +6,90 @@
 
 body {
   font-family: var(--font-sans);
+  overflow-x: hidden;
 }
 
 .bg-tech-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(226, 232, 240, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.bg-tech-dots-light {
-  background-image: radial-gradient(rgba(99, 102, 241, 0.16) 1px, transparent 1px);
-  background-size: 24px 24px;
+.bg-grain-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 0.75px, transparent 0.75px);
+  background-size: 16px 16px;
+}
+
+@keyframes auroraDriftOne {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6vw, 4vh, 0) scale(1.14) rotate(12deg);
+  }
+  100% {
+    transform: translate3d(-4vw, 8vh, 0) scale(0.96) rotate(-8deg);
+  }
+}
+
+@keyframes auroraDriftTwo {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.05) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-7vw, -5vh, 0) scale(0.94) rotate(-14deg);
+  }
+  100% {
+    transform: translate3d(5vw, -3vh, 0) scale(1.12) rotate(10deg);
+  }
+}
+
+@keyframes auroraDriftThree {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+  50% {
+    transform: translate3d(4vw, -6vh, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-5vw, 4vh, 0) scale(1.02);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.25);
+  }
+}
+
+.animate-aurora-1 {
+  animation: auroraDriftOne 20s ease-in-out infinite alternate;
+}
+
+.animate-aurora-2 {
+  animation: auroraDriftTwo 24s ease-in-out infinite alternate;
+}
+
+.animate-aurora-3 {
+  animation: auroraDriftThree 18s ease-in-out infinite alternate;
+}
+
+.animate-twinkle {
+  animation: starTwinkle 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-1,
+  .animate-aurora-2,
+  .animate-aurora-3,
+  .animate-twinkle {
+    animation: none;
+  }
 }

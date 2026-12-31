@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import BackgroundDecor from '../ui/BackgroundDecor'
 import Button from '../ui/Button'
 import SectionHeading from '../ui/SectionHeading'
 
@@ -30,13 +29,9 @@ function ContactSection() {
   }
 
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-indigo-950/70 to-slate-950 py-16 sm:py-24"
-    >
-      <BackgroundDecor variant="dark" />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid overflow-hidden rounded-3xl border border-white/15 bg-slate-900/85 shadow-2xl shadow-slate-950/60 backdrop-blur-xl lg:grid-cols-12">
+    <section id="contact" className="relative py-16 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid overflow-hidden rounded-3xl border border-white/18 bg-slate-950/55 shadow-2xl shadow-black/40 backdrop-blur-2xl lg:grid-cols-12">
           <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-700 to-sky-700 p-7 text-white sm:p-10 lg:col-span-5">
             <div
               aria-hidden="true"

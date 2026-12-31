@@ -1,16 +1,11 @@
 import { FEATURES } from '../../data/courseData'
-import BackgroundDecor from '../ui/BackgroundDecor'
 import FeatureCard from '../ui/FeatureCard'
 import SectionHeading from '../ui/SectionHeading'
 
 function FeaturesSection() {
   return (
-    <section
-      id="features"
-      className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950/90 py-16 sm:py-24"
-    >
-      <BackgroundDecor variant="dark" />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="features" className="relative py-16 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Why TechStart"
           title="Designed Around How Students Actually Learn"

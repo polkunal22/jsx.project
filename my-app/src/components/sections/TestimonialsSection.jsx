@@ -6,9 +6,9 @@ function TestimonialsSection() {
   return (
     <section
       id="reviews"
-      className="relative overflow-hidden border-y border-white/10 bg-gradient-to-r from-indigo-950/90 via-slate-950 to-emerald-950/50 py-16 sm:py-24"
+      className="relative border-y border-white/10 bg-slate-950/30 py-16 backdrop-blur-[2px] sm:py-24"
     >
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Student Stories"
           title="What Students Say About TechStart"

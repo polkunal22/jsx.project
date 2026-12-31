@@ -5,7 +5,7 @@ const CURRENT_YEAR = new Date().getFullYear()
 
 function Footer() {
   return (
-    <footer className="relative bg-slate-950 text-slate-300">
+    <footer className="relative z-10 bg-slate-950/65 text-slate-300 backdrop-blur-xl">
       <div
         aria-hidden="true"
         className="h-px w-full bg-gradient-to-r from-transparent via-indigo-500/60 to-transparent"

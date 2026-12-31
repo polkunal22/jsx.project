@@ -1,6 +1,6 @@
 function TestimonialCard({ name, role, initials, course, rating, quote }) {
   return (
-    <figure className="flex flex-col justify-between rounded-2xl border border-white/12 bg-slate-900/75 p-6 shadow-lg shadow-slate-950/40 backdrop-blur-md">
+    <figure className="flex flex-col justify-between rounded-2xl border border-white/16 bg-slate-950/50 p-6 shadow-xl shadow-black/25 backdrop-blur-2xl">
       <div>
         <div
           className="flex items-center gap-1 text-amber-400"
