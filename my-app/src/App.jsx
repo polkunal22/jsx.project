@@ -122,6 +122,7 @@ function App() {
       <Footer />
 
       <CourseModal
+        key={activeCourse?.id ?? 'closed'}
         course={activeCourse}
         isEnrolled={activeCourse ? enrolledIds.includes(activeCourse.id) : false}
         completedLessons={completedLessons}

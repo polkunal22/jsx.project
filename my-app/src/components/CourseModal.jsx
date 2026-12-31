@@ -1,7 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Badge from './ui/Badge'
 import Button from './ui/Button'
 import Icon from './ui/Icon'
+import SyllabusLessonItem from './ui/SyllabusLessonItem'
 
 function CourseModal({
   course,
@@ -11,6 +12,10 @@ function CourseModal({
   onToggleEnroll,
   onToggleLesson,
 }) {
+  const [expandedLessonIds, setExpandedLessonIds] = useState(() =>
+    course?.lessons?.[0] ? [course.lessons[0].id] : [],
+  )
+
   useEffect(() => {
     if (!course) return undefined
 
@@ -34,6 +39,21 @@ function CourseModal({
     completedLessons.includes(lesson.id),
   ).length
   const progress = Math.round((completedInCourse / course.lessons.length) * 100)
+  const allExpanded = expandedLessonIds.length === course.lessons.length
+
+  const handleToggleExpand = (lessonId) => {
+    setExpandedLessonIds((prev) =>
+      prev.includes(lessonId)
+        ? prev.filter((id) => id !== lessonId)
+        : [...prev, lessonId],
+    )
+  }
+
+  const handleToggleAll = () => {
+    setExpandedLessonIds(
+      allExpanded ? [] : course.lessons.map((lesson) => lesson.id),
+    )
+  }
 
   return (
     <div
@@ -44,7 +64,7 @@ function CourseModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+        className="w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 p-6">
@@ -53,7 +73,7 @@ function CourseModal({
               <Icon name={course.icon} className="h-6 w-6" />
             </div>
             <div>
-              <div className="flex flex-wrap gap-1.5 mb-1.5">
+              <div className="mb-1.5 flex flex-wrap gap-1.5">
                 <Badge color={course.badgeColor}>{course.category}</Badge>
                 <Badge color="slate">{course.duration}</Badge>
               </div>
@@ -70,7 +90,7 @@ function CourseModal({
             type="button"
             onClick={onClose}
             aria-label="Close syllabus modal"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+            className="cursor-pointer rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -95,7 +115,7 @@ function CourseModal({
           </p>
 
           <div className="mt-5 rounded-2xl bg-slate-50 p-4">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1.5">
+            <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-slate-700">
               <span>Lesson Checklist Progress</span>
               <span>
                 {completedInCourse}/{course.lessons.length} done ({progress}%)
@@ -110,39 +130,36 @@ function CourseModal({
           </div>
 
           <div className="mt-5">
-            <h4 className="text-sm font-bold text-slate-900">
-              Core Syllabus Lessons (check off as you finish)
-            </h4>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 className="text-sm font-bold text-slate-900">
+                  Core Syllabus Topics
+                </h4>
+                <p className="text-xs text-slate-500">
+                  Click any topic to read its explanation, or check the box to track progress.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleToggleAll}
+                className="cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold text-indigo-600 hover:bg-indigo-50"
+              >
+                {allExpanded ? 'Collapse All' : 'Expand All'}
+              </button>
+            </div>
+
             <ul className="mt-3 space-y-2.5">
-              {course.lessons.map((lesson, idx) => {
-                const isDone = completedLessons.includes(lesson.id)
-                return (
-                  <li key={lesson.id}>
-                    <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200 px-3.5 py-3 transition-colors hover:bg-slate-50">
-                      <span className="flex items-center gap-3">
-                        <input
-                          type="checkbox"
-                          checked={isDone}
-                          onChange={() => onToggleLesson(lesson.id, course.id)}
-                          className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
-                        />
-                        <span
-                          className={`text-sm font-medium ${
-                            isDone
-                              ? 'text-slate-400 line-through'
-                              : 'text-slate-800'
-                          }`}
-                        >
-                          {idx + 1}. {lesson.title}
-                        </span>
-                      </span>
-                      <span className="shrink-0 text-xs font-medium text-slate-500">
-                        {lesson.duration}
-                      </span>
-                    </label>
-                  </li>
-                )
-              })}
+              {course.lessons.map((lesson, idx) => (
+                <SyllabusLessonItem
+                  key={lesson.id}
+                  index={idx}
+                  lesson={lesson}
+                  isDone={completedLessons.includes(lesson.id)}
+                  isExpanded={expandedLessonIds.includes(lesson.id)}
+                  onToggleExpand={() => handleToggleExpand(lesson.id)}
+                  onToggleComplete={() => onToggleLesson(lesson.id, course.id)}
+                />
+              ))}
             </ul>
           </div>
         </div>
