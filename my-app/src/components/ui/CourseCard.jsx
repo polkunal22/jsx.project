@@ -3,21 +3,21 @@ import Button from './Button'
 import Icon from './Icon'
 
 const ICON_BG_CLASSES = {
-  indigo: 'bg-indigo-500/20 text-indigo-300 ring-1 ring-indigo-400/30',
-  emerald: 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/30',
-  sky: 'bg-sky-500/20 text-sky-300 ring-1 ring-sky-400/30',
-  amber: 'bg-amber-500/20 text-amber-300 ring-1 ring-amber-400/30',
-  rose: 'bg-rose-500/20 text-rose-300 ring-1 ring-rose-400/30',
-  slate: 'bg-slate-500/20 text-slate-200 ring-1 ring-slate-400/30',
+  indigo: 'bg-[#E3F2EA] text-[#14533C]',
+  emerald: 'bg-emerald-100 text-emerald-800',
+  sky: 'bg-teal-100 text-teal-800',
+  amber: 'bg-amber-100 text-amber-800',
+  rose: 'bg-rose-100 text-rose-700',
+  slate: 'bg-slate-200 text-slate-700',
 }
 
 const TOP_ACCENT_CLASSES = {
-  indigo: 'from-indigo-500 via-sky-400 to-indigo-500',
-  emerald: 'from-emerald-400 via-teal-400 to-emerald-500',
-  sky: 'from-sky-400 via-cyan-400 to-indigo-400',
-  amber: 'from-amber-400 via-orange-400 to-amber-500',
-  rose: 'from-rose-400 via-pink-500 to-indigo-400',
-  slate: 'from-slate-400 via-sky-400 to-slate-400',
+  indigo: 'from-[#14533C] via-[#2B8260] to-[#F4B427]',
+  emerald: 'from-emerald-600 via-teal-500 to-emerald-500',
+  sky: 'from-teal-600 via-emerald-500 to-[#F4B427]',
+  amber: 'from-[#E59E0D] via-[#F4B427] to-[#1D6B4D]',
+  rose: 'from-rose-500 via-amber-400 to-[#1D6B4D]',
+  slate: 'from-slate-600 via-[#2B8260] to-slate-500',
 }
 
 function CourseCard({
@@ -31,10 +31,10 @@ function CourseCard({
   const progressPercent = Math.round((completedCount / totalPreviewLessons) * 100)
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/16 bg-slate-950/50 p-6 shadow-xl shadow-black/30 backdrop-blur-2xl transition-all duration-200 hover:-translate-y-1.5 hover:border-cyan-300/50 hover:bg-slate-950/70 hover:shadow-2xl hover:shadow-indigo-500/20">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#D4E5DB] bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1.5 hover:border-[#246A4D] hover:shadow-xl hover:shadow-[#10281E]/10">
       <div
         aria-hidden="true"
-        className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r opacity-75 transition-opacity group-hover:opacity-100 ${TOP_ACCENT_CLASSES[course.badgeColor] || TOP_ACCENT_CLASSES.indigo}`}
+        className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r opacity-85 transition-opacity group-hover:opacity-100 ${TOP_ACCENT_CLASSES[course.badgeColor] || TOP_ACCENT_CLASSES.indigo}`}
       />
 
       <div className="flex items-start justify-between gap-3">
@@ -49,10 +49,10 @@ function CourseCard({
         </div>
       </div>
 
-      <h3 className="mt-5 text-lg font-bold text-white transition-colors group-hover:text-sky-300">
+      <h3 className="mt-5 text-lg font-bold text-[#10281E] transition-colors group-hover:text-[#196245]">
         {course.title}
       </h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-300">
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-[#466155]">
         {course.summary}
       </p>
 
@@ -60,28 +60,28 @@ function CourseCard({
         {course.skills.map((skill) => (
           <span
             key={skill}
-            className="rounded-md border border-white/10 bg-white/6 px-2.5 py-1 text-xs font-medium text-slate-200"
+            className="rounded-md bg-[#EFF6F2] px-2.5 py-1 text-xs font-medium text-[#214335]"
           >
             {skill}
           </span>
         ))}
       </div>
 
-      <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-medium text-slate-400">
+      <div className="mt-5 flex items-center justify-between border-t border-[#E6F0EA] pt-4 text-xs font-medium text-[#567467]">
         <span>{course.duration}</span>
         <span>{course.lessonCount} Lessons</span>
-        <span className="font-semibold text-emerald-400">Free for Students</span>
+        <span className="font-semibold text-[#157347]">Free for Students</span>
       </div>
 
       {isEnrolled && (
         <div className="mt-3">
-          <div className="mb-1 flex items-center justify-between text-xs font-medium text-slate-300">
+          <div className="mb-1 flex items-center justify-between text-xs font-medium text-[#355547]">
             <span>Progress</span>
-            <span className="text-emerald-400">{progressPercent}%</span>
+            <span className="font-bold text-[#157347]">{progressPercent}%</span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-[#E3EFE8]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-sky-400 transition-all duration-300"
+              className="h-full rounded-full bg-gradient-to-r from-[#166534] to-[#F4B427] transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>

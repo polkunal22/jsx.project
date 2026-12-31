@@ -1,16 +1,18 @@
 const VARIANT_CLASSES = {
   primary:
-    'bg-gradient-to-r from-indigo-500 to-sky-500 text-white hover:from-indigo-400 hover:to-sky-400 focus-visible:ring-sky-400 shadow-md shadow-indigo-500/25',
+    'bg-[#102C21] text-white hover:bg-[#194433] focus-visible:ring-[#1E5B43] shadow-md shadow-[#102C21]/15',
+  accent:
+    'bg-[#F4B427] text-[#10281E] hover:bg-[#E5A314] focus-visible:ring-[#F4B427] shadow-md shadow-amber-900/15',
   secondary:
-    'bg-white/10 text-white border border-white/15 hover:bg-white/15 hover:border-white/25 focus-visible:ring-sky-400',
+    'bg-[#1A4D39] text-white hover:bg-[#226148] focus-visible:ring-[#1E5B43] shadow-sm',
   outline:
-    'border border-white/15 bg-white/5 text-slate-200 hover:bg-white/12 hover:border-sky-400/40 hover:text-white focus-visible:ring-sky-400',
-  outlineDark:
-    'border border-white/20 bg-white/10 text-white backdrop-blur-xs hover:bg-white/15 hover:border-white/30 focus-visible:ring-sky-400',
+    'border border-[#C2D8CC] bg-white text-[#153528] hover:bg-[#EEF6F1] hover:border-[#8BB6A0] focus-visible:ring-[#1E5B43]',
+  outlineGlass:
+    'border border-white/80 bg-white/88 text-[#10281E] backdrop-blur-md hover:bg-white shadow-md shadow-[#0F261C]/10 focus-visible:ring-[#10281E]',
   ghost:
-    'bg-transparent text-slate-300 hover:bg-white/10 hover:text-white focus-visible:ring-sky-400',
+    'bg-transparent text-[#244739] hover:bg-[#E8F2EC] focus-visible:ring-[#1E5B43]',
   success:
-    'bg-emerald-600 text-white hover:bg-emerald-500 focus-visible:ring-emerald-400 shadow-md shadow-emerald-600/25',
+    'bg-emerald-700 text-white hover:bg-emerald-800 focus-visible:ring-emerald-600 shadow-sm',
 }
 
 const SIZE_CLASSES = {
@@ -30,7 +32,7 @@ function Button({
   ...props
 }) {
   const baseClasses =
-    'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 disabled:opacity-50 disabled:cursor-not-allowed'
+    'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed'
 
   const combinedClasses = `${baseClasses} ${VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary} ${SIZE_CLASSES[size] || SIZE_CLASSES.md} ${className}`
 

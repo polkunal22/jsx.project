@@ -1,4 +1,4 @@
-import Badge from '../ui/Badge'
+import heroPencilImg from '../../assets/hero-pencil-stairs.jpg'
 import Button from '../ui/Button'
 import Icon from '../ui/Icon'
 
@@ -17,135 +17,127 @@ function Hero({
   return (
     <section
       id="home"
-      className="relative overflow-hidden pb-20 pt-16 text-white sm:pb-24 sm:pt-24"
+      className="relative flex min-h-[86vh] items-center overflow-hidden bg-[#7EB094] pb-24 pt-12 sm:pb-28 sm:pt-16"
     >
-      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div className="lg:col-span-7">
-          <Badge color="sky" className="mb-5">
-            2026 Student Edition · 100% Free Starter Track
-          </Badge>
+      {/* Full-bleed Studio Pencil-Stairs Hero Artwork */}
+      <img
+        src={heroPencilImg}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-[64%_center] sm:object-[58%_center] lg:object-center"
+      />
 
-          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Learn{' '}
-            <span className="bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-emerald-300 bg-clip-text text-transparent">
-              Basic IT &amp; Coding
+      {/* Soft left-side sage readability scrim keeping the climbing student & pencil stairs crisp */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#7EB094]/88 via-[#7EB094]/45 to-[#7EB094]/70 lg:bg-gradient-to-r lg:from-[#7EB094]/92 lg:via-[#7EB094]/45 lg:to-transparent"
+      />
+
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-end gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        {/* Left Editorial Column */}
+        <div className="max-w-xl lg:col-span-6 lg:pb-6">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/75 bg-white/88 px-4 py-1.5 text-xs font-bold tracking-wide text-[#102C21] shadow-sm backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-[#E59E0D]" aria-hidden="true" />
+            2026 Student Academy · 100% Free IT &amp; Coding
+          </div>
+
+          <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-[#0D2118] sm:text-5xl lg:text-6xl">
+            Step Up Your{' '}
+            <span className="inline-block rounded-2xl bg-[#102C21] px-3 py-0.5 text-[#F8C64A] shadow-md">
+              IT &amp; Coding
             </span>{' '}
-            Built for Today&apos;s Students
+            Journey
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200/90 sm:text-lg">
-            Start from zero and build real tech confidence—from Computer Basics,
-            MS Office, and Cyber Safety to Python, Java, SQL, JavaScript, and
-            interactive MCQ quizzes.
+          <p className="mt-5 max-w-lg text-base font-medium leading-relaxed text-[#142F23] sm:text-lg">
+            Climb step-by-step from Computer Fundamentals &amp; MS Office to
+            Python, Java, SQL, and JavaScript—complete with topic explanations
+            and 144 interactive MCQ tests.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <Button href="#courses" variant="primary" size="lg">
-              Explore All 12 Courses
+              Explore All 12 Courses →
             </Button>
-            <Button href="#roadmap" variant="outlineDark" size="lg">
+            <Button href="#roadmap" variant="outlineGlass" size="lg">
               View 8-Week Roadmap
             </Button>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-200">
-            <span className="inline-flex items-center gap-1.5">
-              <Icon name="check" className="h-4 w-4 text-emerald-400" />
-              No prior IT background needed
+          <div className="mt-7 flex flex-wrap items-center gap-3 text-xs font-semibold text-[#10281E] sm:text-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/75 px-3 py-1 backdrop-blur-sm">
+              <Icon name="check" className="h-4 w-4 text-[#166534]" />
+              Zero experience needed
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Icon name="check" className="h-4 w-4 text-emerald-400" />
-              Topic notes &amp; 144 MCQ tests
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/75 px-3 py-1 backdrop-blur-sm">
+              <Icon name="check" className="h-4 w-4 text-[#166534]" />
+              Notes + 144 MCQ tests
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Icon name="check" className="h-4 w-4 text-emerald-400" />
-              Hands-on student projects
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/75 px-3 py-1 backdrop-blur-sm">
+              <Icon name="check" className="h-4 w-4 text-[#166534]" />
+              Real student projects
             </span>
           </div>
         </div>
 
-        <div className="lg:col-span-5">
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-1 rounded-[1.75rem] bg-gradient-to-br from-cyan-400/45 via-fuchsia-500/35 to-emerald-400/35 blur-md"
-            />
-            <div className="relative rounded-3xl border border-white/20 bg-slate-950/55 p-6 text-white shadow-2xl shadow-black/40 backdrop-blur-2xl sm:p-8">
-              <div className="flex items-center justify-between border-b border-white/12 pb-4">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
-                    Student Dashboard Preview
-                  </p>
-                  <h2 className="mt-1 text-lg font-bold text-white">
-                    Your Basic IT Progress
-                  </h2>
-                </div>
-                <Badge color="emerald">Live</Badge>
+        {/* Bottom-Right Floating Glass Progress Card (leaves center student & pencil stairs clear!) */}
+        <div className="lg:col-span-6 lg:flex lg:justify-end">
+          <div className="w-full max-w-sm rounded-3xl border border-white/80 bg-white/88 p-5 text-[#10281E] shadow-2xl shadow-[#0D2118]/18 backdrop-blur-xl sm:p-6">
+            <div className="flex items-center justify-between gap-2 border-b border-[#D8E7DF] pb-3.5">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#1C6A4C]">
+                  Your Live Progress
+                </p>
+                <h2 className="mt-0.5 text-base font-extrabold text-[#10281E]">
+                  Student Learning Tracker
+                </h2>
               </div>
+              <span className="rounded-full bg-[#E3F4EB] px-2.5 py-1 text-xs font-bold text-[#145C40]">
+                {overallPercent}% Done
+              </span>
+            </div>
 
-              <div className="mt-5 grid grid-cols-2 gap-3.5">
-                <div className="rounded-2xl border border-white/12 bg-white/6 p-4">
-                  <p className="text-xs font-medium text-slate-300">
-                    Enrolled Courses
-                  </p>
-                  <p className="mt-1 text-2xl font-extrabold text-white">
-                    {enrolledCount}{' '}
-                    <span className="text-sm font-semibold text-slate-400">
-                      / {totalCourses}
-                    </span>
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-cyan-400/25 bg-cyan-500/10 p-4">
-                  <p className="text-xs font-medium text-slate-200">
-                    Topics Checked
-                  </p>
-                  <p className="mt-1 text-2xl font-extrabold text-cyan-300">
-                    {completedLessonsCount}{' '}
-                    <span className="text-sm font-semibold text-slate-400">
-                      / {totalLessonsCount}
-                    </span>
-                  </p>
-                </div>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <div className="rounded-2xl bg-[#F2F8F5] px-3.5 py-3">
+                <p className="text-xs font-medium text-[#4D6B5E]">Enrolled</p>
+                <p className="mt-0.5 text-2xl font-extrabold text-[#10281E]">
+                  {enrolledCount}
+                  <span className="text-xs font-semibold text-[#648274]">
+                    {' '}
+                    / {totalCourses}
+                  </span>
+                </p>
               </div>
-
-              <div className="mt-5">
-                <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-slate-200">
-                  <span>Overall Syllabus Completion</span>
-                  <span className="text-cyan-300">{overallPercent}%</span>
-                </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/12">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-violet-400 via-cyan-400 to-emerald-400 transition-all duration-300"
-                    style={{ width: `${overallPercent}%` }}
-                  />
-                </div>
+              <div className="rounded-2xl bg-[#FEF7E4] px-3.5 py-3">
+                <p className="text-xs font-medium text-[#7C5A10]">Topics Done</p>
+                <p className="mt-0.5 text-2xl font-extrabold text-[#B45309]">
+                  {completedLessonsCount}
+                  <span className="text-xs font-semibold text-[#A17822]">
+                    {' '}
+                    / {totalLessonsCount}
+                  </span>
+                </p>
               </div>
+            </div>
 
-              <ul className="mt-6 space-y-2.5 text-sm text-slate-200">
-                <li className="flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 font-medium text-white">
-                  <Icon name="desktop" className="h-4 w-4 shrink-0 text-cyan-300" />
-                  Step 1: Master Computer Basics &amp; Office
-                </li>
-                <li className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/6 px-3.5 py-2.5">
-                  <Icon name="terminal" className="h-4 w-4 shrink-0 text-emerald-300" />
-                  Step 2: Learn Python, Java, SQL &amp; JS
-                </li>
-                <li className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/6 px-3.5 py-2.5">
-                  <Icon name="check" className="h-4 w-4 shrink-0 text-amber-300" />
-                  Step 3: Pass topic MCQ tests &amp; track progress
-                </li>
-              </ul>
-
-              <div className="mt-6">
-                <Button
-                  variant="primary"
-                  size="md"
-                  className="w-full"
-                  onClick={onOpenDrawer}
-                >
-                  Open My Learning List ({enrolledCount})
-                </Button>
+            <div className="mt-4">
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#DCECE3]">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#166534] via-[#1E7E57] to-[#F4B427] transition-all duration-300"
+                  style={{ width: `${overallPercent}%` }}
+                />
               </div>
+            </div>
+
+            <div className="mt-4">
+              <Button
+                variant="primary"
+                size="sm"
+                className="w-full"
+                onClick={onOpenDrawer}
+              >
+                Open My Learning List ({enrolledCount})
+              </Button>
             </div>
           </div>
         </div>

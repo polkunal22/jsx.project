@@ -1,9 +1,9 @@
 function TestimonialCard({ name, role, initials, course, rating, quote }) {
   return (
-    <figure className="flex flex-col justify-between rounded-2xl border border-white/16 bg-slate-950/50 p-6 shadow-xl shadow-black/25 backdrop-blur-2xl">
+    <figure className="flex flex-col justify-between rounded-2xl border border-[#D4E5DB] bg-white p-6 shadow-sm">
       <div>
         <div
-          className="flex items-center gap-1 text-amber-400"
+          className="flex items-center gap-1 text-[#E59E0D]"
           aria-label={`${rating} out of 5 stars`}
         >
           {Array.from({ length: rating }).map((_, index) => (
@@ -23,18 +23,18 @@ function TestimonialCard({ name, role, initials, course, rating, quote }) {
             </svg>
           ))}
         </div>
-        <blockquote className="mt-4 text-sm leading-relaxed text-slate-200">
+        <blockquote className="mt-4 text-sm leading-relaxed text-[#2A4439]">
           “{quote}”
         </blockquote>
       </div>
 
-      <figcaption className="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-sky-500 text-xs font-bold text-white shadow-md shadow-indigo-500/25">
+      <figcaption className="mt-6 flex items-center gap-3 border-t border-[#E6F0EA] pt-4">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#102C21] text-xs font-bold text-[#F4B427]">
           {initials}
         </div>
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-white">{name}</p>
-          <p className="truncate text-xs text-slate-400">
+          <p className="truncate text-sm font-bold text-[#10281E]">{name}</p>
+          <p className="truncate text-xs text-[#547366]">
             {role} · {course}
           </p>
         </div>

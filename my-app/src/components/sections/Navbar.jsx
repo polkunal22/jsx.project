@@ -2,14 +2,8 @@ import { useEffect, useState } from 'react'
 import { NAV_LINKS } from '../../data/courseData'
 import Button from '../ui/Button'
 import Icon from '../ui/Icon'
-import ThemeSwitcher from '../ui/ThemeSwitcher'
 
-function Navbar({
-  enrolledCount = 0,
-  bgTheme = 'aurora',
-  onChangeTheme,
-  onOpenDrawer,
-}) {
+function Navbar({ enrolledCount = 0, onOpenDrawer }) {
   const [activeLink, setActiveLink] = useState('Home')
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -30,20 +24,20 @@ function Navbar({
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/12 bg-slate-950/55 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-[#C6DDD0]/80 bg-[#F4F9F6]/90 backdrop-blur-lg">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
         <a
           href="#home"
           onClick={() => handleLinkClick('Home')}
-          className="flex items-center gap-2.5 text-white"
+          className="flex items-center gap-2.5 text-[#0F261C]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 via-indigo-500 to-cyan-400 text-white shadow-md shadow-indigo-500/35">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#102C21] text-[#F4B427] shadow-sm">
             <Icon name="desktop" className="h-5 w-5" />
           </span>
           <span className="text-lg font-extrabold tracking-tight">
-            Tech<span className="text-cyan-300">Start</span>
-            <span className="ml-1.5 hidden text-xs font-semibold text-slate-300/80 xl:inline">
-              Basic IT
+            Tech<span className="text-[#1D6B4D]">Start</span>
+            <span className="ml-1.5 hidden text-xs font-semibold text-[#4D6B5E] sm:inline">
+              IT Academy
             </span>
           </span>
         </a>
@@ -54,10 +48,10 @@ function Navbar({
               <a
                 href={item.href}
                 onClick={() => handleLinkClick(item.label)}
-                className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+                className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
                   activeLink === item.label
-                    ? 'bg-white/15 text-white ring-1 ring-white/20'
-                    : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                    ? 'bg-[#102C21] text-white shadow-xs'
+                    : 'text-[#28483B] hover:bg-[#E1EFE7] hover:text-[#0F261C]'
                 }`}
               >
                 {item.label}
@@ -66,17 +60,10 @@ function Navbar({
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <div className="hidden sm:block">
-            <ThemeSwitcher
-              currentTheme={bgTheme}
-              onSelectTheme={onChangeTheme}
-            />
-          </div>
-
-          <Button variant="primary" size="sm" onClick={onOpenDrawer}>
+        <div className="flex items-center gap-2.5">
+          <Button variant="accent" size="sm" onClick={onOpenDrawer}>
             <span>My Courses</span>
-            <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold">
+            <span className="rounded-full bg-[#102C21]/15 px-2 py-0.5 text-xs font-extrabold text-[#102C21]">
               {enrolledCount}
             </span>
           </Button>
@@ -84,7 +71,7 @@ function Navbar({
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex cursor-pointer items-center justify-center rounded-lg p-2 text-slate-300 hover:bg-white/10 hover:text-white md:hidden"
+            className="inline-flex cursor-pointer items-center justify-center rounded-lg p-2 text-[#1D3F31] hover:bg-[#E1EFE7] md:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
           >
@@ -115,16 +102,7 @@ function Navbar({
       </nav>
 
       {menuOpen && (
-        <div className="border-t border-white/10 bg-slate-950/90 px-4 pb-4 pt-3 backdrop-blur-xl md:hidden">
-          <div className="mb-3 flex items-center justify-between sm:hidden">
-            <span className="text-xs font-semibold text-slate-400">
-              Background Vibe
-            </span>
-            <ThemeSwitcher
-              currentTheme={bgTheme}
-              onSelectTheme={onChangeTheme}
-            />
-          </div>
+        <div className="border-t border-[#C6DDD0] bg-[#F4F9F6] px-4 pb-4 pt-2 md:hidden">
           <ul className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
               <li key={item.label}>
@@ -133,8 +111,8 @@ function Navbar({
                   onClick={() => handleLinkClick(item.label)}
                   className={`block rounded-lg px-3 py-2 text-sm font-semibold ${
                     activeLink === item.label
-                      ? 'bg-white/15 text-white'
-                      : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                      ? 'bg-[#102C21] text-white'
+                      : 'text-[#28483B] hover:bg-[#E1EFE7] hover:text-[#0F261C]'
                   }`}
                 >
                   {item.label}

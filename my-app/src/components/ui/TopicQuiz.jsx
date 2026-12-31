@@ -16,7 +16,7 @@ function TopicQuiz({
 
   if (questions.length === 0) {
     return (
-      <p className="text-sm text-slate-400">
+      <p className="text-sm text-[#4F6D60]">
         No MCQ questions available for this topic yet.
       </p>
     )
@@ -54,12 +54,12 @@ function TopicQuiz({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DCEBE2] bg-[#F4F9F6] px-3.5 py-2.5">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-sky-400">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#17593F]">
             MCQ Practice Test
           </p>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-[#466155]">
             {topicTitle} · Pass with {passThreshold}/{questions.length} correct
           </p>
         </div>
@@ -78,12 +78,12 @@ function TopicQuiz({
         <div
           className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3.5 ${
             passed
-              ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-100'
-              : 'border-amber-400/35 bg-amber-500/15 text-amber-100'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-950'
+              : 'border-amber-200 bg-amber-50 text-amber-950'
           }`}
         >
           <div>
-            <p className="text-sm font-extrabold text-white">
+            <p className="text-sm font-extrabold">
               You scored {score} / {questions.length}{' '}
               {passed ? '— Passed! Topic marked done ✓' : '— Keep Practicing!'}
             </p>
@@ -106,9 +106,9 @@ function TopicQuiz({
           return (
             <div
               key={item.id}
-              className="rounded-xl border border-white/10 bg-slate-900/90 p-3.5"
+              className="rounded-xl border border-[#DCEBE2] bg-white p-3.5"
             >
-              <p className="text-sm font-bold text-white">
+              <p className="text-sm font-bold text-[#10281E]">
                 Q{qIndex + 1}. {item.question}
               </p>
 
@@ -118,19 +118,19 @@ function TopicQuiz({
                   const isCorrectOption = item.correctIndex === optIndex
 
                   let optionClasses =
-                    'border-white/10 bg-white/4 text-slate-200 hover:border-sky-400/40 hover:bg-white/10'
+                    'border-[#D4E5DB] bg-white text-[#234134] hover:border-[#246A4D] hover:bg-[#F2F8F5]'
 
                   if (!submitted && isSelected) {
                     optionClasses =
-                      'border-sky-400 bg-sky-500/15 text-white ring-1 ring-sky-400'
+                      'border-[#14533C] bg-[#E8F4ED] text-[#10281E] ring-1 ring-[#14533C]'
                   } else if (submitted && isCorrectOption) {
                     optionClasses =
-                      'border-emerald-400/60 bg-emerald-500/15 text-emerald-100 ring-1 ring-emerald-400/60'
+                      'border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500'
                   } else if (submitted && isSelected && !isCorrectOption) {
                     optionClasses =
-                      'border-rose-400/60 bg-rose-500/15 text-rose-100 ring-1 ring-rose-400/60'
+                      'border-rose-400 bg-rose-50 text-rose-900 ring-1 ring-rose-400'
                   } else if (submitted) {
-                    optionClasses = 'border-white/8 bg-white/2 text-slate-400'
+                    optionClasses = 'border-[#E6F0EA] bg-[#F8FBF9] text-[#6B877A]'
                   }
 
                   return (
@@ -144,19 +144,19 @@ function TopicQuiz({
                       } ${optionClasses}`}
                     >
                       <span className="flex items-center gap-2.5">
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white/10 text-[11px] font-bold text-slate-200">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#E6F1EB] text-[11px] font-bold text-[#174231]">
                           {OPTION_LETTERS[optIndex] || optIndex + 1}
                         </span>
                         <span>{option}</span>
                       </span>
 
                       {submitted && isCorrectOption && (
-                        <span className="shrink-0 text-[11px] font-bold text-emerald-300">
+                        <span className="shrink-0 text-[11px] font-bold text-emerald-700">
                           Correct ✓
                         </span>
                       )}
                       {submitted && isSelected && !isCorrectOption && (
-                        <span className="shrink-0 text-[11px] font-bold text-rose-300">
+                        <span className="shrink-0 text-[11px] font-bold text-rose-600">
                           Wrong ✗
                         </span>
                       )}
@@ -166,8 +166,8 @@ function TopicQuiz({
               </div>
 
               {submitted && item.reason && (
-                <p className="mt-2.5 rounded-lg border border-white/8 bg-white/5 px-3 py-2 text-xs leading-relaxed text-slate-300">
-                  <span className="font-bold text-sky-300">Explanation: </span>
+                <p className="mt-2.5 rounded-lg bg-[#F4F9F6] px-3 py-2 text-xs leading-relaxed text-[#355447]">
+                  <span className="font-bold text-[#10281E]">Explanation: </span>
                   {item.reason}
                 </p>
               )}

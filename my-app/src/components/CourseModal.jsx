@@ -64,19 +64,19 @@ function CourseModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C1E17]/65 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="course-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl overflow-hidden rounded-3xl border border-white/15 bg-slate-900 text-slate-100 shadow-2xl shadow-slate-950/80"
+        className="w-full max-w-2xl overflow-hidden rounded-3xl border border-[#D4E5DB] bg-white text-[#10281E] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 bg-gradient-to-r from-indigo-950/90 via-slate-900 to-slate-900 p-6">
+        <div className="flex items-start justify-between gap-4 border-b border-[#DCEBE2] bg-gradient-to-r from-[#EAF4EE] via-[#F4FAF7] to-[#FEF8E7] p-6">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-500/20 text-sky-300 ring-1 ring-sky-400/30">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#102C21] text-[#F4B427]">
               <Icon name={course.icon} className="h-6 w-6" />
             </div>
             <div>
@@ -89,7 +89,7 @@ function CourseModal({
               </div>
               <h3
                 id="course-modal-title"
-                className="text-xl font-extrabold text-white"
+                className="text-xl font-extrabold text-[#10281E]"
               >
                 {course.title}
               </h3>
@@ -100,7 +100,7 @@ function CourseModal({
             type="button"
             onClick={onClose}
             aria-label="Close syllabus modal"
-            className="cursor-pointer rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
+            className="cursor-pointer rounded-lg p-1.5 text-[#547366] hover:bg-[#DCEBE2] hover:text-[#10281E]"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -120,20 +120,20 @@ function CourseModal({
         </div>
 
         <div className="max-h-[70vh] overflow-y-auto p-6">
-          <p className="text-sm leading-relaxed text-slate-300">
+          <p className="text-sm leading-relaxed text-[#425E52]">
             {course.summary}
           </p>
 
-          <div className="mt-5 rounded-2xl border border-white/10 bg-slate-950/60 p-4">
-            <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-slate-300">
+          <div className="mt-5 rounded-2xl border border-[#DCEBE2] bg-[#F4F9F6] p-4">
+            <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-[#234537]">
               <span>Lesson Checklist Progress</span>
-              <span className="text-emerald-400">
+              <span className="font-bold text-[#146542]">
                 {completedInCourse}/{course.lessons.length} done ({progress}%)
               </span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-[#D9E9E0]">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-sky-400 transition-all duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-[#166534] to-[#F4B427] transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -142,17 +142,17 @@ function CourseModal({
           <div className="mt-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h4 className="text-sm font-bold text-white">
+                <h4 className="text-sm font-bold text-[#10281E]">
                   Core Syllabus Topics &amp; MCQ Tests
                 </h4>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#547366]">
                   Click any topic to read its explanation and take its 3-question MCQ quiz.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleToggleAll}
-                className="cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold text-sky-400 hover:bg-white/10 hover:text-sky-300"
+                className="cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold text-[#17593F] hover:bg-[#E8F3EC]"
               >
                 {allExpanded ? 'Collapse All' : 'Expand All'}
               </button>
@@ -179,7 +179,7 @@ function CourseModal({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-slate-950/70 px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DCEBE2] bg-[#F5FAF7] px-6 py-4">
           <Button variant="outline" size="sm" onClick={onClose}>
             Close
           </Button>

@@ -4,13 +4,16 @@ import SectionHeading from '../ui/SectionHeading'
 
 function FeaturesSection() {
   return (
-    <section id="features" className="relative py-16 sm:py-24">
+    <section
+      id="features"
+      className="bg-gradient-to-b from-[#FAFCFB] to-[#F1F7F4] py-16 sm:py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Why TechStart"
           title="Designed Around How Students Actually Learn"
           subtitle="Clear lessons, interactive MCQ tests, and practical coding skills that help immediately in school, college, and future jobs."
-          theme="dark"
+          theme="light"
         />
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

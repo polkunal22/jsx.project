@@ -1,10 +1,10 @@
 const COLOR_CLASSES = {
-  indigo: 'bg-indigo-500/15 text-indigo-300 ring-indigo-400/30',
-  emerald: 'bg-emerald-500/15 text-emerald-300 ring-emerald-400/30',
-  sky: 'bg-sky-500/15 text-sky-300 ring-sky-400/30',
-  amber: 'bg-amber-500/15 text-amber-300 ring-amber-400/30',
-  rose: 'bg-rose-500/15 text-rose-300 ring-rose-400/30',
-  slate: 'bg-white/10 text-slate-300 ring-white/15',
+  indigo: 'bg-[#E5F2EB] text-[#15523A] ring-[#15523A]/20',
+  emerald: 'bg-emerald-50 text-emerald-800 ring-emerald-700/20',
+  sky: 'bg-teal-50 text-teal-800 ring-teal-700/20',
+  amber: 'bg-amber-100/90 text-amber-900 ring-amber-600/25',
+  rose: 'bg-rose-50 text-rose-800 ring-rose-600/20',
+  slate: 'bg-slate-100 text-slate-700 ring-slate-500/20',
 }
 
 function Badge({ children, color = 'indigo', className = '' }) {
