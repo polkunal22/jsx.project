@@ -5,7 +5,7 @@ function SectionHeading({
   title,
   subtitle,
   align = 'center',
-  theme = 'light',
+  theme = 'dark',
 }) {
   const alignment = align === 'left' ? 'text-left' : 'text-center mx-auto'
   const isDark = theme === 'dark'
@@ -13,14 +13,7 @@ function SectionHeading({
   return (
     <div className={`max-w-2xl ${alignment}`}>
       {badge && (
-        <Badge
-          color={isDark ? 'sky' : 'indigo'}
-          className={`mb-3 ${
-            isDark
-              ? 'bg-indigo-500/15 text-sky-200 ring-sky-400/30'
-              : ''
-          }`}
-        >
+        <Badge color={isDark ? 'sky' : 'indigo'} className="mb-3">
           {badge}
         </Badge>
       )}

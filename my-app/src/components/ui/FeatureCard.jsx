@@ -2,12 +2,12 @@ import Icon from './Icon'
 
 function FeatureCard({ icon, title, description }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md">
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+    <div className="rounded-2xl border border-white/12 bg-white/5 p-6 shadow-lg shadow-slate-950/30 backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-sky-400/40 hover:bg-white/8">
+      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/25 to-sky-500/25 text-sky-300 ring-1 ring-sky-400/30">
         <Icon name={icon} className="h-6 w-6" />
       </div>
-      <h3 className="mt-4 text-base font-bold text-slate-900">{title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-slate-600">{description}</p>
+      <h3 className="mt-4 text-base font-bold text-white">{title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-slate-300">{description}</p>
     </div>
   )
 }

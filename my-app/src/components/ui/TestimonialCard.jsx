@@ -1,6 +1,6 @@
 function TestimonialCard({ name, role, initials, course, rating, quote }) {
   return (
-    <figure className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <figure className="flex flex-col justify-between rounded-2xl border border-white/12 bg-slate-900/75 p-6 shadow-lg shadow-slate-950/40 backdrop-blur-md">
       <div>
         <div
           className="flex items-center gap-1 text-amber-400"
@@ -23,18 +23,18 @@ function TestimonialCard({ name, role, initials, course, rating, quote }) {
             </svg>
           ))}
         </div>
-        <blockquote className="mt-4 text-sm leading-relaxed text-slate-700">
+        <blockquote className="mt-4 text-sm leading-relaxed text-slate-200">
           “{quote}”
         </blockquote>
       </div>
 
-      <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-4">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
+      <figcaption className="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-sky-500 text-xs font-bold text-white shadow-md shadow-indigo-500/25">
           {initials}
         </div>
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-slate-900">{name}</p>
-          <p className="truncate text-xs text-slate-500">
+          <p className="truncate text-sm font-bold text-white">{name}</p>
+          <p className="truncate text-xs text-slate-400">
             {role} · {course}
           </p>
         </div>

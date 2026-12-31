@@ -23,8 +23,8 @@ function SyllabusLessonItem({
     <li
       className={`overflow-hidden rounded-2xl border transition-all duration-200 ${
         isExpanded
-          ? 'border-indigo-300 bg-indigo-50/40 shadow-xs'
-          : 'border-slate-200 bg-white hover:border-slate-300'
+          ? 'border-sky-400/40 bg-indigo-950/50 shadow-md shadow-indigo-950/40'
+          : 'border-white/10 bg-white/4 hover:border-white/20 hover:bg-white/6'
       }`}
     >
       <div className="flex items-center gap-3 px-3.5 py-3">
@@ -33,7 +33,7 @@ function SyllabusLessonItem({
           checked={isDone}
           onChange={onToggleComplete}
           aria-label={`Mark "${lesson.title}" as completed`}
-          className="h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+          className="h-4 w-4 shrink-0 cursor-pointer rounded border-white/30 bg-slate-900 accent-sky-500 focus:ring-sky-400"
         />
 
         <button
@@ -47,8 +47,8 @@ function SyllabusLessonItem({
               isDone
                 ? 'text-slate-400 line-through'
                 : isExpanded
-                  ? 'text-indigo-700'
-                  : 'text-slate-800 hover:text-indigo-600'
+                  ? 'text-sky-300'
+                  : 'text-slate-100 hover:text-sky-300'
             }`}
           >
             {index + 1}. {lesson.title}
@@ -61,10 +61,10 @@ function SyllabusLessonItem({
                 {hasPassedQuiz ? ' ✓' : ''}
               </Badge>
             )}
-            <span className="hidden rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 sm:inline">
+            <span className="hidden rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-medium text-slate-300 sm:inline">
               {lesson.duration}
             </span>
-            <span className="text-xs font-semibold text-indigo-600">
+            <span className="text-xs font-semibold text-sky-400">
               {isExpanded ? 'Hide' : 'Explain'}
             </span>
             <svg
@@ -74,8 +74,8 @@ function SyllabusLessonItem({
               strokeWidth={2}
               stroke="currentColor"
               aria-hidden="true"
-              className={`h-4 w-4 text-slate-500 transition-transform duration-200 ${
-                isExpanded ? 'rotate-180 text-indigo-600' : ''
+              className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${
+                isExpanded ? 'rotate-180 text-sky-400' : ''
               }`}
             >
               <path
@@ -89,15 +89,15 @@ function SyllabusLessonItem({
       </div>
 
       {isExpanded && (
-        <div className="border-t border-indigo-100 bg-white px-4 py-4">
-          <div className="mb-4 flex flex-wrap gap-2 border-b border-slate-100 pb-3">
+        <div className="border-t border-white/10 bg-slate-950/65 px-4 py-4">
+          <div className="mb-4 flex flex-wrap gap-2 border-b border-white/10 pb-3">
             <button
               type="button"
               onClick={() => setActiveTab('notes')}
               className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                 activeTab === 'notes'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-gradient-to-r from-indigo-500 to-sky-500 text-white shadow-xs'
+                  : 'bg-white/8 text-slate-300 hover:bg-white/14 hover:text-white'
               }`}
             >
               Topic Explanation
@@ -107,8 +107,8 @@ function SyllabusLessonItem({
               onClick={() => setActiveTab('quiz')}
               className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                 activeTab === 'quiz'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-gradient-to-r from-indigo-500 to-sky-500 text-white shadow-xs'
+                  : 'bg-white/8 text-slate-300 hover:bg-white/14 hover:text-white'
               }`}
             >
               MCQ Test ({quizQuestions.length} Qs)
@@ -118,27 +118,27 @@ function SyllabusLessonItem({
           {activeTab === 'notes' ? (
             <div className="space-y-3.5">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+                <p className="text-xs font-bold uppercase tracking-wider text-sky-400">
                   Topic Explanation
                 </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-200">
                   {lesson.explanation}
                 </p>
               </div>
 
               {lesson.keyPoints?.length > 0 && (
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
                     What You&apos;ll Learn
                   </p>
                   <ul className="mt-2 space-y-1.5">
                     {lesson.keyPoints.map((point) => (
                       <li
                         key={point}
-                        className="flex items-start gap-2 text-sm text-slate-700"
+                        className="flex items-start gap-2 text-sm text-slate-200"
                       >
                         <span
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"
                           aria-hidden="true"
                         />
                         <span>{point}</span>
@@ -149,8 +149,8 @@ function SyllabusLessonItem({
               )}
 
               {lesson.practiceTip && (
-                <div className="rounded-xl border border-amber-200/80 bg-amber-50 px-3.5 py-2.5 text-xs leading-relaxed text-amber-950">
-                  <span className="font-bold">Try It Yourself: </span>
+                <div className="rounded-xl border border-amber-400/25 bg-amber-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-amber-200">
+                  <span className="font-bold text-amber-300">Try It Yourself: </span>
                   {lesson.practiceTip}
                 </div>
               )}

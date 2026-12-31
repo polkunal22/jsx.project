@@ -1,16 +1,16 @@
 const VARIANT_CLASSES = {
   primary:
-    'bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 shadow-sm shadow-indigo-600/20',
+    'bg-gradient-to-r from-indigo-500 to-sky-500 text-white hover:from-indigo-400 hover:to-sky-400 focus-visible:ring-sky-400 shadow-md shadow-indigo-500/25',
   secondary:
-    'bg-slate-900 text-white hover:bg-slate-800 focus-visible:ring-slate-700 shadow-sm',
+    'bg-white/10 text-white border border-white/15 hover:bg-white/15 hover:border-white/25 focus-visible:ring-sky-400',
   outline:
-    'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-400 focus-visible:ring-indigo-500',
+    'border border-white/15 bg-white/5 text-slate-200 hover:bg-white/12 hover:border-sky-400/40 hover:text-white focus-visible:ring-sky-400',
   outlineDark:
     'border border-white/20 bg-white/10 text-white backdrop-blur-xs hover:bg-white/15 hover:border-white/30 focus-visible:ring-sky-400',
   ghost:
-    'bg-transparent text-slate-700 hover:bg-slate-100 focus-visible:ring-indigo-500',
+    'bg-transparent text-slate-300 hover:bg-white/10 hover:text-white focus-visible:ring-sky-400',
   success:
-    'bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-emerald-500 shadow-sm',
+    'bg-emerald-600 text-white hover:bg-emerald-500 focus-visible:ring-emerald-400 shadow-md shadow-emerald-600/25',
 }
 
 const SIZE_CLASSES = {
@@ -30,7 +30,7 @@ function Button({
   ...props
 }) {
   const baseClasses =
-    'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed'
+    'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 disabled:opacity-50 disabled:cursor-not-allowed'
 
   const combinedClasses = `${baseClasses} ${VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary} ${SIZE_CLASSES[size] || SIZE_CLASSES.md} ${className}`
 

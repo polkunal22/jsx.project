@@ -32,15 +32,15 @@ function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-gradient-to-b from-slate-50 to-indigo-50/40 py-16 sm:py-24"
+      className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-indigo-950/70 to-slate-950 py-16 sm:py-24"
     >
-      <BackgroundDecor variant="light" />
+      <BackgroundDecor variant="dark" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xl shadow-slate-900/5 lg:grid-cols-12">
-          <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 p-7 text-white sm:p-10 lg:col-span-5">
+        <div className="grid overflow-hidden rounded-3xl border border-white/15 bg-slate-900/85 shadow-2xl shadow-slate-950/60 backdrop-blur-xl lg:grid-cols-12">
+          <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-700 to-sky-700 p-7 text-white sm:p-10 lg:col-span-5">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-12 -bottom-12 h-56 w-56 rounded-full bg-sky-400/20 blur-2xl"
+              className="pointer-events-none absolute -right-12 -bottom-12 h-56 w-56 rounded-full bg-sky-300/25 blur-2xl"
             />
             <div className="relative z-10">
               <SectionHeading
@@ -52,7 +52,7 @@ function ContactSection() {
               />
             </div>
 
-            <div className="relative z-10 mt-8 space-y-3 rounded-2xl border border-white/15 bg-white/10 p-5 text-sm text-indigo-50 backdrop-blur-xs">
+            <div className="relative z-10 mt-8 space-y-3 rounded-2xl border border-white/20 bg-slate-950/25 p-5 text-sm text-indigo-50 backdrop-blur-xs">
               <p>
                 <span className="font-bold text-white">Batch Timings:</span>{' '}
                 Self-paced + Weekend Doubt Sessions
@@ -75,14 +75,14 @@ function ContactSection() {
 
           <div className="p-7 sm:p-10 lg:col-span-7">
             {submitted ? (
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center">
-                <p className="text-lg font-extrabold text-emerald-900">
+              <div className="rounded-2xl border border-emerald-400/30 bg-emerald-500/15 p-8 text-center">
+                <p className="text-lg font-extrabold text-emerald-300">
                   Request Received, {formData.studentName}!
                 </p>
-                <p className="mt-2 text-sm text-emerald-800">
-                  We&apos;ve sent a starter Basic IT syllabus guide to{' '}
-                  <span className="font-semibold">{formData.email}</span> for{' '}
-                  <span className="font-semibold">{formData.grade}</span>.
+                <p className="mt-2 text-sm text-emerald-100">
+                  We&apos;ve sent a starter IT &amp; Coding syllabus guide to{' '}
+                  <span className="font-semibold text-white">{formData.email}</span>{' '}
+                  for <span className="font-semibold text-white">{formData.grade}</span>.
                 </p>
                 <div className="mt-5">
                   <Button variant="outline" size="sm" onClick={handleReset}>
@@ -96,7 +96,7 @@ function ContactSection() {
                   <div>
                     <label
                       htmlFor="studentName"
-                      className="block text-sm font-semibold text-slate-700"
+                      className="block text-sm font-semibold text-slate-200"
                     >
                       Student Name
                     </label>
@@ -108,13 +108,13 @@ function ContactSection() {
                       value={formData.studentName}
                       onChange={handleChange}
                       placeholder="e.g. Riya Verma"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                      className="mt-1.5 w-full rounded-xl border border-white/15 bg-slate-950/75 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-sky-400 focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-sky-400/25"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-sm font-semibold text-slate-700"
+                      className="block text-sm font-semibold text-slate-200"
                     >
                       Email Address
                     </label>
@@ -126,7 +126,7 @@ function ContactSection() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="student@example.com"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                      className="mt-1.5 w-full rounded-xl border border-white/15 bg-slate-950/75 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-sky-400 focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-sky-400/25"
                     />
                   </div>
                 </div>
@@ -134,7 +134,7 @@ function ContactSection() {
                 <div>
                   <label
                     htmlFor="grade"
-                    className="block text-sm font-semibold text-slate-700"
+                    className="block text-sm font-semibold text-slate-200"
                   >
                     Current Level
                   </label>
@@ -143,19 +143,19 @@ function ContactSection() {
                     name="grade"
                     value={formData.grade}
                     onChange={handleChange}
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-sky-400/25"
                   >
-                    <option>Middle School (6th–8th)</option>
-                    <option>High School (9th–12th)</option>
-                    <option>College / Undergraduate</option>
-                    <option>Self-Learner / Job Prep</option>
+                    <option className="bg-slate-900">Middle School (6th–8th)</option>
+                    <option className="bg-slate-900">High School (9th–12th)</option>
+                    <option className="bg-slate-900">College / Undergraduate</option>
+                    <option className="bg-slate-900">Self-Learner / Job Prep</option>
                   </select>
                 </div>
 
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-sm font-semibold text-slate-700"
+                    className="block text-sm font-semibold text-slate-200"
                   >
                     What would you like to learn?
                   </label>
@@ -166,8 +166,8 @@ function ContactSection() {
                     required
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Ask about MS Office, Computer Basics, Web Design, or study schedule..."
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                    placeholder="Ask about Python, Java, SQL, MS Office, Computer Basics, or study schedule..."
+                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-slate-950/75 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-sky-400 focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-sky-400/25"
                   />
                 </div>
 

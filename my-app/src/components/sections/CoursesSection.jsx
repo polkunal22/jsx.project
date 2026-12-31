@@ -31,17 +31,18 @@ function CoursesSection({
   return (
     <section
       id="courses"
-      className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-indigo-50/35 to-sky-50/40 py-16 sm:py-24"
+      className="relative overflow-hidden bg-gradient-to-b from-slate-900 via-indigo-950/90 to-slate-950 py-16 sm:py-24"
     >
-      <BackgroundDecor variant="light" />
+      <BackgroundDecor variant="dark" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Course Catalog"
           title="Basic IT & Programming Courses for Students"
           subtitle="From Computer Basics and MS Office to Python, Java, SQL, JavaScript, C/C++, and Git—open any syllabus to read notes and take MCQ quizzes."
+          theme="dark"
         />
 
-        <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-white/12 bg-slate-900/75 p-4 shadow-xl shadow-slate-950/40 backdrop-blur-md lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((category) => {
               const isActive = selectedCategory === category
@@ -50,10 +51,10 @@ function CoursesSection({
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all cursor-pointer ${
+                  className={`cursor-pointer rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
                     isActive
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      ? 'bg-gradient-to-r from-indigo-500 to-sky-500 text-white shadow-md shadow-indigo-500/30'
+                      : 'border border-white/10 bg-white/6 text-slate-200 hover:border-white/20 hover:bg-white/12 hover:text-white'
                   }`}
                 >
                   {category}
@@ -69,7 +70,7 @@ function CoursesSection({
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search (Python, Java, SQL, Excel)..."
               aria-label="Search IT courses"
-              className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full rounded-xl border border-white/15 bg-slate-950/75 px-4 py-2 text-sm text-white placeholder:text-slate-400 focus:border-sky-400 focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-sky-400/25"
             />
           </div>
         </div>
@@ -94,11 +95,11 @@ function CoursesSection({
             })}
           </div>
         ) : (
-          <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-            <p className="text-base font-bold text-slate-900">
+          <div className="mt-10 rounded-2xl border border-dashed border-white/20 bg-slate-900/60 p-10 text-center backdrop-blur-md">
+            <p className="text-base font-bold text-white">
               No matching IT courses found
             </p>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-slate-400">
               Try clearing your search or choosing another category.
             </p>
             <div className="mt-4">
