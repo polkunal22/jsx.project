@@ -51,7 +51,12 @@ function ContactSection() {
               </p>
               <p>
                 <span className="font-bold text-slate-900">Email Desk:</span>{' '}
-                mentors@techstart-it.edu
+                <a
+                  href="mailto:polkunal22@gmail.com"
+                  className="font-medium text-indigo-600 hover:underline"
+                >
+                  polkunal22@gmail.com
+                </a>
               </p>
             </div>
           </div>
