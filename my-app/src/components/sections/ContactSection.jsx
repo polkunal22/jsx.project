@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import BackgroundDecor from '../ui/BackgroundDecor'
 import Button from '../ui/Button'
 import SectionHeading from '../ui/SectionHeading'
 
@@ -29,31 +30,42 @@ function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-10 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeading
-              badge="Student Support"
-              title="Need Help Choosing a Course?"
-              subtitle="Send a quick note to our student mentor desk. We'll help you pick the right starting module for your grade or college stream."
-              align="left"
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-gradient-to-b from-slate-50 to-indigo-50/40 py-16 sm:py-24"
+    >
+      <BackgroundDecor variant="light" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xl shadow-slate-900/5 lg:grid-cols-12">
+          <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 p-7 text-white sm:p-10 lg:col-span-5">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 -bottom-12 h-56 w-56 rounded-full bg-sky-400/20 blur-2xl"
             />
+            <div className="relative z-10">
+              <SectionHeading
+                badge="Student Support"
+                title="Need Help Choosing a Course?"
+                subtitle="Send a quick note to our student mentor desk. We'll help you pick the right starting module for your grade or college stream."
+                align="left"
+                theme="dark"
+              />
+            </div>
 
-            <div className="mt-6 space-y-3 rounded-2xl bg-slate-50 p-5 text-sm text-slate-700">
+            <div className="relative z-10 mt-8 space-y-3 rounded-2xl border border-white/15 bg-white/10 p-5 text-sm text-indigo-50 backdrop-blur-xs">
               <p>
-                <span className="font-bold text-slate-900">Batch Timings:</span>{' '}
+                <span className="font-bold text-white">Batch Timings:</span>{' '}
                 Self-paced + Weekend Doubt Sessions
               </p>
               <p>
-                <span className="font-bold text-slate-900">Requirements:</span>{' '}
+                <span className="font-bold text-white">Requirements:</span>{' '}
                 Any laptop, desktop, or school lab PC
               </p>
               <p>
-                <span className="font-bold text-slate-900">Email Desk:</span>{' '}
+                <span className="font-bold text-white">Email Desk:</span>{' '}
                 <a
                   href="mailto:polkunal22@gmail.com"
-                  className="font-medium text-indigo-600 hover:underline"
+                  className="font-semibold text-sky-200 underline decoration-sky-300/60 underline-offset-2 hover:text-white"
                 >
                   polkunal22@gmail.com
                 </a>
@@ -61,7 +73,7 @@ function ContactSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="p-7 sm:p-10 lg:col-span-7">
             {submitted ? (
               <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center">
                 <p className="text-lg font-extrabold text-emerald-900">

@@ -7,7 +7,7 @@ const ACCENT_CLASSES = {
 
 function StatCard({ value, label, sublabel, accent = 'indigo' }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
+    <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-5 text-center shadow-lg shadow-slate-900/5 backdrop-blur-md transition-transform duration-200 hover:-translate-y-0.5">
       <p
         className={`text-3xl font-extrabold tracking-tight ${ACCENT_CLASSES[accent] || ACCENT_CLASSES.indigo}`}
       >

@@ -4,7 +4,10 @@ import TestimonialCard from '../ui/TestimonialCard'
 
 function TestimonialsSection() {
   return (
-    <section id="reviews" className="border-y border-slate-200/80 bg-white py-16 sm:py-24">
+    <section
+      id="reviews"
+      className="border-y border-slate-200/80 bg-gradient-to-r from-indigo-50/70 via-white to-emerald-50/60 py-16 sm:py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Student Stories"

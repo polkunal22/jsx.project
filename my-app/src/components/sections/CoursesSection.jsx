@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CATEGORIES } from '../../data/courseData'
+import BackgroundDecor from '../ui/BackgroundDecor'
 import Button from '../ui/Button'
 import CourseCard from '../ui/CourseCard'
 import SectionHeading from '../ui/SectionHeading'
@@ -28,8 +29,12 @@ function CoursesSection({
   })
 
   return (
-    <section id="courses" className="py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="courses"
+      className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-indigo-50/35 to-sky-50/40 py-16 sm:py-24"
+    >
+      <BackgroundDecor variant="light" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Course Catalog"
           title="Basic IT Modules for Students"

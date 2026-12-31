@@ -1,10 +1,12 @@
 const VARIANT_CLASSES = {
   primary:
-    'bg-indigo-600 text-white hover:bg-indigo-700 focus-visible:ring-indigo-500 shadow-sm',
+    'bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 shadow-sm shadow-indigo-600/20',
   secondary:
     'bg-slate-900 text-white hover:bg-slate-800 focus-visible:ring-slate-700 shadow-sm',
   outline:
     'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-400 focus-visible:ring-indigo-500',
+  outlineDark:
+    'border border-white/20 bg-white/10 text-white backdrop-blur-xs hover:bg-white/15 hover:border-white/30 focus-visible:ring-sky-400',
   ghost:
     'bg-transparent text-slate-700 hover:bg-slate-100 focus-visible:ring-indigo-500',
   success:
