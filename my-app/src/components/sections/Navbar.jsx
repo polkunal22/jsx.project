@@ -1,0 +1,118 @@
+import { useState } from 'react'
+import { NAV_LINKS } from '../../data/courseData'
+import Button from '../ui/Button'
+import Icon from '../ui/Icon'
+
+function Navbar({ enrolledCount = 0, onOpenDrawer }) {
+  const [activeLink, setActiveLink] = useState('Home')
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const handleLinkClick = (label) => {
+    setActiveLink(label)
+    setMenuOpen(false)
+  }
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+        <a
+          href="#home"
+          onClick={() => handleLinkClick('Home')}
+          className="flex items-center gap-2.5 text-slate-900"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+            <Icon name="desktop" className="h-5 w-5" />
+          </span>
+          <span className="text-lg font-extrabold tracking-tight">
+            Tech<span className="text-indigo-600">Start</span>
+            <span className="ml-1.5 hidden text-xs font-semibold text-slate-500 sm:inline">
+              Basic IT
+            </span>
+          </span>
+        </a>
+
+        <ul className="hidden items-center gap-1 md:flex">
+          {NAV_LINKS.map((item) => (
+            <li key={item.label}>
+              <a
+                href={item.href}
+                onClick={() => handleLinkClick(item.label)}
+                className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+                  activeLink === item.label
+                    ? 'bg-indigo-50 text-indigo-700'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                }`}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2.5">
+          <Button variant="primary" size="sm" onClick={onOpenDrawer}>
+            <span>My Courses</span>
+            <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold">
+              {enrolledCount}
+            </span>
+          </Button>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 md:hidden"
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+              stroke="currentColor"
+              className="h-6 w-6"
+            >
+              {menuOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 18 18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      {menuOpen && (
+        <div className="border-t border-slate-200 bg-white px-4 pb-4 pt-2 md:hidden">
+          <ul className="flex flex-col gap-1">
+            {NAV_LINKS.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  onClick={() => handleLinkClick(item.label)}
+                  className={`block rounded-lg px-3 py-2 text-sm font-semibold ${
+                    activeLink === item.label
+                      ? 'bg-indigo-50 text-indigo-700'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </header>
+  )
+}
+
+export default Navbar

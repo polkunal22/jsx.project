@@ -1,0 +1,149 @@
+import Badge from './ui/Badge'
+import Button from './ui/Button'
+import Icon from './ui/Icon'
+
+function CourseModal({
+  course,
+  isEnrolled,
+  completedLessons,
+  onClose,
+  onToggleEnroll,
+  onToggleLesson,
+}) {
+  if (!course) return null
+
+  const completedInCourse = course.lessons.filter((lesson) =>
+    completedLessons.includes(lesson.id),
+  ).length
+  const progress = Math.round((completedInCourse / course.lessons.length) * 100)
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="course-modal-title"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4 border-b border-slate-100 p-6">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
+              <Icon name={course.icon} className="h-6 w-6" />
+            </div>
+            <div>
+              <div className="flex flex-wrap gap-1.5 mb-1.5">
+                <Badge color={course.badgeColor}>{course.category}</Badge>
+                <Badge color="slate">{course.duration}</Badge>
+              </div>
+              <h3
+                id="course-modal-title"
+                className="text-xl font-extrabold text-slate-900"
+              >
+                {course.title}
+              </h3>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close syllabus modal"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+              stroke="currentColor"
+              className="h-5 w-5"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 18 18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div className="max-h-[70vh] overflow-y-auto p-6">
+          <p className="text-sm leading-relaxed text-slate-600">
+            {course.summary}
+          </p>
+
+          <div className="mt-5 rounded-2xl bg-slate-50 p-4">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1.5">
+              <span>Lesson Checklist Progress</span>
+              <span>
+                {completedInCourse}/{course.lessons.length} done ({progress}%)
+              </span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+              <div
+                className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="mt-5">
+            <h4 className="text-sm font-bold text-slate-900">
+              Core Syllabus Lessons (check off as you finish)
+            </h4>
+            <ul className="mt-3 space-y-2.5">
+              {course.lessons.map((lesson, idx) => {
+                const isDone = completedLessons.includes(lesson.id)
+                return (
+                  <li key={lesson.id}>
+                    <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200 px-3.5 py-3 transition-colors hover:bg-slate-50">
+                      <span className="flex items-center gap-3">
+                        <input
+                          type="checkbox"
+                          checked={isDone}
+                          onChange={() => onToggleLesson(lesson.id, course.id)}
+                          className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                        />
+                        <span
+                          className={`text-sm font-medium ${
+                            isDone
+                              ? 'text-slate-400 line-through'
+                              : 'text-slate-800'
+                          }`}
+                        >
+                          {idx + 1}. {lesson.title}
+                        </span>
+                      </span>
+                      <span className="shrink-0 text-xs font-medium text-slate-500">
+                        {lesson.duration}
+                      </span>
+                    </label>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50 px-6 py-4">
+          <Button variant="outline" size="sm" onClick={onClose}>
+            Close
+          </Button>
+          <Button
+            variant={isEnrolled ? 'success' : 'primary'}
+            size="md"
+            onClick={() => onToggleEnroll(course.id)}
+          >
+            {isEnrolled ? 'Enrolled in My Courses ✓' : 'Enroll in This Course'}
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default CourseModal
