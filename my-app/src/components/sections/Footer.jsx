@@ -50,16 +50,24 @@ function Footer() {
               Popular Modules
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
-              {COURSES.slice(0, 4).map((course) => (
-                <li key={course.id}>
-                  <a
-                    href="#courses"
-                    className="text-slate-400 transition-colors hover:text-white"
-                  >
-                    {course.title}
-                  </a>
-                </li>
-              ))}
+              {[
+                COURSES[0],
+                COURSES[6],
+                COURSES[7],
+                COURSES[8],
+                COURSES[9],
+              ]
+                .filter(Boolean)
+                .map((course) => (
+                  <li key={course.id}>
+                    <a
+                      href="#courses"
+                      className="text-slate-400 transition-colors hover:text-white"
+                    >
+                      {course.title}
+                    </a>
+                  </li>
+                ))}
             </ul>
           </div>
         </div>

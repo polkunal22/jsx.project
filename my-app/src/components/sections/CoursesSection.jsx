@@ -37,8 +37,8 @@ function CoursesSection({
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Course Catalog"
-          title="Basic IT Modules for Students"
-          subtitle="Pick any module to inspect its lesson syllabus, enroll for free, and track your completed lessons as you learn."
+          title="Basic IT & Programming Courses for Students"
+          subtitle="From Computer Basics and MS Office to Python, Java, SQL, JavaScript, C/C++, and Git—open any syllabus to read notes and take MCQ quizzes."
         />
 
         <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between">
@@ -67,7 +67,7 @@ function CoursesSection({
               type="search"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search topics (e.g. Excel, HTML)..."
+              placeholder="Search (Python, Java, SQL, Excel)..."
               aria-label="Search IT courses"
               className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
             />

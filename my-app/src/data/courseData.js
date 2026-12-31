@@ -13,21 +13,23 @@ export const CATEGORIES = [
   'Office Tools',
   'Internet & Safety',
   'Web & Coding',
+  'Programming',
+  'Databases',
 ]
 
 export const STATS = [
   {
     id: 'modules',
-    value: '6',
-    label: 'Core IT Courses',
-    sublabel: 'Structured from scratch',
+    value: '12',
+    label: 'IT & Coding Courses',
+    sublabel: 'Basic IT to Python, Java & SQL',
     accent: 'indigo',
   },
   {
     id: 'lessons',
-    value: '77+',
+    value: '205+',
     label: 'Practical Lessons',
-    sublabel: 'Hands-on exercises included',
+    sublabel: 'With 144 interactive MCQ tests',
     accent: 'sky',
   },
   {
@@ -470,6 +472,432 @@ export const COURSES = [
         ],
         practiceTip:
           'Open Settings → Apps → Installed apps and check if there are any old unused apps taking up disk space.',
+      },
+    ],
+  },
+  {
+    id: 'python-programming',
+    title: 'Python Programming for Beginners',
+    category: 'Programming',
+    level: 'Beginner',
+    duration: '6 Weeks',
+    lessonCount: 24,
+    badgeColor: 'emerald',
+    icon: 'terminal',
+    summary:
+      'Learn the #1 beginner programming language used in AI, automation, data science, and web backends with clean, readable code.',
+    skills: ['Variables & Loops', 'Lists & Dicts', 'Functions', 'File Handling'],
+    lessons: [
+      {
+        id: 'py-1',
+        title: 'Python Setup, Variables & Data Types',
+        duration: '20 min',
+        explanation:
+          'Python reads almost like plain English, making it ideal for first-time coders. You store values in variables without writing complicated type boilerplate and run scripts directly from VS Code or the terminal.',
+        keyPoints: [
+          'Core data types: int (whole numbers), float (decimals), str (text), and bool (True/False).',
+          'Use print() to display output, input() to read student input, and f-strings like f"Hello {name}" to format text.',
+          'Type conversion helpers int(), float(), and str() convert user input before doing math.',
+        ],
+        practiceTip:
+          'Write a 4-line Python script that asks for a student name and birth year, then prints their current age.',
+      },
+      {
+        id: 'py-2',
+        title: 'Conditions (if/elif/else) & Loops (for/while)',
+        duration: '25 min',
+        explanation:
+          'Control flow lets your Python programs make smart decisions and repeat boring tasks automatically. Python uses clean indentation (4 spaces) instead of curly braces to group code blocks.',
+        keyPoints: [
+          'if / elif / else evaluates comparisons (==, !=, >=, <) and logical operators (and, or, not).',
+          'for loops iterate neatly over ranges (range(1, 11)) or items in a list.',
+          'while loops keep running until a condition becomes False—use break and continue to control execution.',
+        ],
+        practiceTip:
+          'Write a Python loop that prints the multiplication table for any number the user enters.',
+      },
+      {
+        id: 'py-3',
+        title: 'Lists, Dictionaries & Reusable Functions',
+        duration: '30 min',
+        explanation:
+          'Real programs organize groups of values into lists and key-value dictionaries, then wrap reusable logic into functions using def so you never repeat code.',
+        keyPoints: [
+          'Lists store ordered items (marks = [85, 92, 78]) with helpful methods like .append(), .sort(), and len().',
+          'Dictionaries map keys to values (student = {"name": "Aarav", "grade": "A"}) for fast lookup.',
+          'Functions defined with def take parameters and return computed results cleanly.',
+        ],
+        practiceTip:
+          'Create a calculate_grade(score) function that returns "A", "B", "C", or "Needs Review" and test it on a list of 5 marks.',
+      },
+      {
+        id: 'py-4',
+        title: 'Mini Project: Student Marks Analyzer & File I/O',
+        duration: '30 min',
+        explanation:
+          'Combine lists, dictionaries, functions, and file handling to save student reports to disk so data stays saved even after the program closes.',
+        keyPoints: [
+          'Open files safely using with open("report.txt", "w") as f: so Python closes the file automatically.',
+          'Use Python built-ins sum(), max(), and min() to compute class averages and toppers in one line.',
+          'Handle bad input gracefully with try / except ValueError so your app never crashes.',
+        ],
+        practiceTip:
+          'Build a script that reads 3 subject marks, calculates average percentage, and saves the report to summary.txt.',
+      },
+    ],
+  },
+  {
+    id: 'java-oop',
+    title: 'Java & Object-Oriented Programming',
+    category: 'Programming',
+    level: 'Beginner+',
+    duration: '8 Weeks',
+    lessonCount: 28,
+    badgeColor: 'amber',
+    icon: 'cpu',
+    summary:
+      'Master Java syntax, strict typing, and Object-Oriented Programming (OOP)—essential for college CS exams, Android, and software interviews.',
+    skills: ['JDK & Syntax', 'OOP Pillars', 'Collections', 'Exception Handling'],
+    lessons: [
+      {
+        id: 'jv-1',
+        title: 'How Java Works (JDK, JVM) & Basic Syntax',
+        duration: '25 min',
+        explanation:
+          'Java is famous for "Write Once, Run Anywhere"—your .java source compiles into bytecode that runs on the JVM across Windows, macOS, and Linux. Every Java program starts inside a class with a main method.',
+        keyPoints: [
+          'JDK includes the compiler (javac) and tools; JVM executes compiled .class bytecode.',
+          'Java is strongly typed: declare int, double, boolean, char, or String for every variable.',
+          'Statements end with a semicolon (;) and code blocks are grouped inside curly braces { }.',
+        ],
+        practiceTip:
+          'Write a HelloStudent.java class with public static void main(String[] args) and print your name and goal.',
+      },
+      {
+        id: 'jv-2',
+        title: 'Control Flow, Arrays & Methods',
+        duration: '25 min',
+        explanation:
+          'Organize program logic with switch statements, loops, fixed-size arrays, and modular methods that return typed values.',
+        keyPoints: [
+          'Use if/else, switch, for, enhanced for-each (for (int x : arr)), and while loops.',
+          'Arrays store multiple values of the same type (int[] scores = {90, 84, 76};) with 0-based indexing.',
+          'Define reusable methods with clear return types (int, String, or void when nothing is returned).',
+        ],
+        practiceTip:
+          'Write a Java method findMax(int[] nums) that loops through an integer array and returns the largest number.',
+      },
+      {
+        id: 'jv-3',
+        title: 'OOP Pillars: Classes, Objects, Inheritance & Encapsulation',
+        duration: '35 min',
+        explanation:
+          'Object-Oriented Programming models real-world things like Students, Courses, and Bank Accounts as blueprints (classes) and concrete instances (objects), making large projects clean and maintainable.',
+        keyPoints: [
+          'Encapsulation hides private fields behind getters/setters to protect data from invalid changes.',
+          'Constructors initialize new objects cleanly when you call new Student("Priya", 101).',
+          'Inheritance (extends) and Polymorphism let subclasses reuse and customize parent behavior.',
+        ],
+        practiceTip:
+          'Design a Student class with private name and marks fields, a constructor, and an isPassed() method.',
+      },
+      {
+        id: 'jv-4',
+        title: 'Collections (ArrayList, HashMap) & Exception Handling',
+        duration: '30 min',
+        explanation:
+          'Unlike fixed arrays, Java Collections grow dynamically as data changes. Paired with try/catch exception handling, they power real production applications and coding interview solutions.',
+        keyPoints: [
+          'ArrayList<String> stores a resizable list of items with .add(), .get(), .remove(), and .size().',
+          'HashMap<String, Integer> stores fast key-value pairs (e.g., mapping roll numbers to scores).',
+          'try / catch / finally catches runtime errors like division by zero or missing files cleanly.',
+        ],
+        practiceTip:
+          'Store 4 student names and scores in a HashMap<String, Integer> and print every entry using a loop.',
+      },
+    ],
+  },
+  {
+    id: 'sql-databases',
+    title: 'SQL & Relational Databases',
+    category: 'Databases',
+    level: 'Beginner',
+    duration: '5 Weeks',
+    lessonCount: 18,
+    badgeColor: 'indigo',
+    icon: 'database',
+    summary:
+      'Learn how websites and apps store, search, filter, and connect millions of records using SQL (MySQL & PostgreSQL).',
+    skills: ['CREATE & INSERT', 'SELECT & WHERE', 'GROUP BY', 'SQL JOINs'],
+    lessons: [
+      {
+        id: 'sq-1',
+        title: 'Tables, Primary Keys & CREATE / INSERT Queries',
+        duration: '20 min',
+        explanation:
+          'Relational databases organize data into structured tables made of rows (records) and columns (fields). Every table uses a Primary Key (like student_id) so each record can be uniquely identified.',
+        keyPoints: [
+          'CREATE TABLE defines columns with data types like INT, VARCHAR(100), DATE, and PRIMARY KEY.',
+          'INSERT INTO students (name, grade) VALUES (\'Rohan\', \'A\') adds new rows safely.',
+          'Constraints like NOT NULL and UNIQUE prevent incomplete or duplicate entries.',
+        ],
+        practiceTip:
+          'Write a CREATE TABLE courses statement with id (PRIMARY KEY), title (NOT NULL), and duration_weeks.',
+      },
+      {
+        id: 'sq-2',
+        title: 'Querying Data with SELECT, WHERE & ORDER BY',
+        duration: '25 min',
+        explanation:
+          'SELECT is the most important command in SQL—it lets you pull exact rows and columns from huge datasets in milliseconds using clean filtering and sorting rules.',
+        keyPoints: [
+          'Use SELECT name, score FROM students WHERE score >= 80 ORDER BY score DESC;',
+          'Combine filters with AND, OR, IN, BETWEEN, and pattern matching using LIKE \'A%\'.',
+          'Use LIMIT 5 to return only the top results (such as top 5 scorers in a class).',
+        ],
+        practiceTip:
+          'Write a query to find the top 3 students in "Computer Science" sorted from highest to lowest marks.',
+      },
+      {
+        id: 'sq-3',
+        title: 'Aggregations (GROUP BY, COUNT, AVG) & UPDATE / DELETE',
+        duration: '25 min',
+        explanation:
+          'Aggregate functions turn thousands of raw rows into instant summaries like class averages, total enrollments, or highest scores per department.',
+        keyPoints: [
+          'Aggregate functions: COUNT(*), SUM(), AVG(), MIN(), and MAX() paired with GROUP BY and HAVING.',
+          'UPDATE modifies existing rows—ALWAYS include a WHERE clause so you do not overwrite the entire table!',
+          'DELETE FROM table WHERE id = 5 removes only the targeted record safely.',
+        ],
+        practiceTip:
+          'Write a query using GROUP BY department and AVG(marks) to find the average score of each college branch.',
+      },
+      {
+        id: 'sq-4',
+        title: 'Joining Multiple Tables (INNER JOIN & LEFT JOIN)',
+        duration: '30 min',
+        explanation:
+          'Real databases split data into related tables (like students, courses, and enrollments) linked by Foreign Keys. JOIN queries bring those connected tables back together cleanly.',
+        keyPoints: [
+          'Foreign Keys link a child table (e.g., enrollments.student_id) to a parent table (students.id).',
+          'INNER JOIN returns only rows that have matching records in both tables.',
+          'LEFT JOIN keeps every row from the left table—even students who have not enrolled in any course yet.',
+        ],
+        practiceTip:
+          'Sketch two tables (students and enrollments) and write an INNER JOIN on students.id = enrollments.student_id.',
+      },
+    ],
+  },
+  {
+    id: 'javascript-modern',
+    title: 'JavaScript & Modern Frontend Logic',
+    category: 'Web & Coding',
+    level: 'Beginner+',
+    duration: '6 Weeks',
+    lessonCount: 22,
+    badgeColor: 'amber',
+    icon: 'code',
+    summary:
+      'Make websites interactive and prepare for React & MERN stack development by mastering modern ES6+ JavaScript, DOM events, and APIs.',
+    skills: ['ES6+ Syntax', 'Arrays & Objects', 'DOM Events', 'Fetch & Async/Await'],
+    lessons: [
+      {
+        id: 'js-1',
+        title: 'Variables (let/const), Data Types & Functions',
+        duration: '20 min',
+        explanation:
+          'JavaScript is the programming language built into every web browser—it turns static HTML/CSS pages into interactive apps like calculators, quizzes, and dashboards.',
+        keyPoints: [
+          'Prefer const by default and let when a value changes; avoid legacy var to prevent scope bugs.',
+          'Always use strict equality (===) instead of loose equality (==) to avoid unexpected type coercion.',
+          'Arrow functions (const add = (a, b) => a + b) keep callbacks short and readable.',
+        ],
+        practiceTip:
+          'Open Chrome DevTools → Console (F12) and test writing a small arrow function that converts Celsius to Fahrenheit.',
+      },
+      {
+        id: 'js-2',
+        title: 'Arrays, Objects & ES6+ (map, filter, Destructuring)',
+        duration: '25 min',
+        explanation:
+          'Modern JavaScript array methods and destructuring are the exact patterns used everywhere in React—just like how this TechStart site renders course cards and filters categories.',
+        keyPoints: [
+          '.map() transforms every item in an array into a new array; .filter() keeps only items matching a test.',
+          'Destructuring (const { title, level } = course) extracts object properties cleanly in one line.',
+          'Spread syntax (...items) copies arrays and objects safely without mutating original state.',
+        ],
+        practiceTip:
+          'Given an array of student scores, use .filter() to keep scores >= 50 and .map() to add 5 bonus points.',
+      },
+      {
+        id: 'js-3',
+        title: 'DOM Manipulation & Interactive Events',
+        duration: '25 min',
+        explanation:
+          'The DOM (Document Object Model) lets JavaScript read and update HTML elements live in response to button clicks, typing, and form submissions.',
+        keyPoints: [
+          'Select elements using document.querySelector() and update text with .textContent or classes via .classList.',
+          'Listen for user actions using element.addEventListener("click", handler).',
+          'Call event.preventDefault() inside form submit handlers to handle validation without reloading the page.',
+        ],
+        practiceTip:
+          'Build a tiny dark/light theme toggle button that adds and removes a CSS class on document.body.',
+      },
+      {
+        id: 'js-4',
+        title: 'Fetching Live APIs with async/await & JSON',
+        duration: '30 min',
+        explanation:
+          'Modern web apps load live weather, GitHub profiles, and database records over HTTP using JSON and asynchronous JavaScript without freezing the screen.',
+        keyPoints: [
+          'fetch(url) returns a Promise that resolves to a Response; call await res.json() to parse JSON data.',
+          'Mark functions async to use clean await syntax instead of deeply nested .then() chains.',
+          'Wrap network calls in try / catch and check res.ok so users see a friendly error if offline.',
+        ],
+        practiceTip:
+          'In the browser Console, run fetch("https://api.github.com/users/polkunal22").then(r => r.json()).then(console.log).',
+      },
+    ],
+  },
+  {
+    id: 'c-cpp-foundations',
+    title: 'C & C++ Foundations for CS Students',
+    category: 'Programming',
+    level: 'Beginner+',
+    duration: '7 Weeks',
+    lessonCount: 24,
+    badgeColor: 'sky',
+    icon: 'cpu',
+    summary:
+      'Build rock-solid computer science fundamentals with C and C++—memory, pointers, fast algorithms, and STL for college labs and competitive coding.',
+    skills: ['C/C++ Syntax', 'Pointers & Memory', 'Classes & Structs', 'C++ STL'],
+    lessons: [
+      {
+        id: 'cc-1',
+        title: 'Compiling C/C++, Variables & Input/Output',
+        duration: '20 min',
+        explanation:
+          'C and C++ compile directly into blazing-fast machine code, which is why operating systems, game engines, and college Data Structures courses rely on them.',
+        keyPoints: [
+          'Use #include <iostream> with std::cin and std::cout in C++ (or printf/scanf in C).',
+          'Understand compilation: source code (.cpp) → compiler (g++) → executable binary.',
+          'Pick right-sized numeric types (int, long long, double, char) to avoid integer overflow.',
+        ],
+        practiceTip:
+          'Write a simple C++ program that reads two numbers with cin and prints their sum, difference, and product.',
+      },
+      {
+        id: 'cc-2',
+        title: 'Pointers, References & Arrays Made Simple',
+        duration: '30 min',
+        explanation:
+          'Pointers simply store the memory address of another variable. Understanding how addresses and arrays sit in RAM demystifies one of the trickiest topics in first-year CS.',
+        keyPoints: [
+          'The & operator gets a variable’s address; * dereferences a pointer to read or modify the value at that address.',
+          'C++ references (int& ref = x) act as safer aliases for passing large data to functions without copying.',
+          'Always stay inside array bounds (0 to n - 1) to prevent crashes and undefined behavior.',
+        ],
+        practiceTip:
+          'Write a swap(int& a, int& b) function using C++ references and verify both variables swap in main().',
+      },
+      {
+        id: 'cc-3',
+        title: 'Functions, Structures & C++ Classes',
+        duration: '25 min',
+        explanation:
+          'Structures and C++ classes bundle related variables and helper functions into clean custom data types for building student records, linked lists, and trees.',
+        keyPoints: [
+          'struct groups related fields (like Student { string name; int roll; float gpa; }).',
+          'C++ classes add public/private access control, constructors, and member methods.',
+          'Pass large objects by const reference (const Student& s) for both speed and safety.',
+        ],
+        practiceTip:
+          'Create a Book struct with title, author, and pages, store 3 books in an array, and print the thickest book.',
+      },
+      {
+        id: 'cc-4',
+        title: 'C++ STL (vector, map, sort) & Problem Solving',
+        duration: '30 min',
+        explanation:
+          'The Standard Template Library (STL) gives you battle-tested dynamic arrays, hash maps, and ultra-fast sorting so you can solve coding challenges in minutes.',
+        keyPoints: [
+          'std::vector<int> resizes automatically with .push_back(), .size(), and range-based for loops.',
+          'std::sort(v.begin(), v.end()) sorts numbers or strings in O(n log n) time.',
+          'std::unordered_map and std::set give near-instant lookups for frequency counting and duplicate checks.',
+        ],
+        practiceTip:
+          'Store 5 unsorted exam scores in a std::vector<int>, sort them with std::sort(), and print the median score.',
+      },
+    ],
+  },
+  {
+    id: 'git-github-dev-tools',
+    title: 'Git, GitHub & Modern Developer Tools',
+    category: 'Web & Coding',
+    level: 'Beginner',
+    duration: '3 Weeks',
+    lessonCount: 12,
+    badgeColor: 'rose',
+    icon: 'git',
+    summary:
+      'Master Git version control, GitHub collaboration, VS Code workflows, and smart AI-assisted learning habits used by every software team.',
+    skills: ['Git Commits', 'Branches & PRs', 'GitHub Portfolio', 'VS Code & AI Tools'],
+    lessons: [
+      {
+        id: 'gt-1',
+        title: 'Version Control Basics (init, add, commit, status)',
+        duration: '20 min',
+        explanation:
+          'Git acts like a time machine for your code—recording clean checkpoints (commits) so you can always inspect what changed or undo a broken edit without making folders like "project_final_v3".',
+        keyPoints: [
+          'git status shows modified and untracked files; git add stages files; git commit -m "..." saves a snapshot.',
+          'Always create a .gitignore file to exclude node_modules/, dist/, and secret .env files.',
+          'Write clear, descriptive commit messages so teammates (and future you) know why a change was made.',
+        ],
+        practiceTip:
+          'Run git log --oneline in a project folder to see how clean commit history tells the story of your app.',
+      },
+      {
+        id: 'gt-2',
+        title: 'Branches, Merging & Pull Requests on GitHub',
+        duration: '25 min',
+        explanation:
+          'Branches let you build a new feature or experiment safely without breaking the stable main branch. When ready, you open a Pull Request (PR) on GitHub to review and merge your work.',
+        keyPoints: [
+          'Create and switch to a feature branch with git checkout -b feature-login (or git switch -c).',
+          'Push branches to GitHub (git push -u origin branch-name) and open a Pull Request for review.',
+          'Keep main always working and deployable while active experiments happen on separate branches.',
+        ],
+        practiceTip:
+          'Practice creating a branch named "practice-readme", making one small edit, and checking git branch.',
+      },
+      {
+        id: 'gt-3',
+        title: 'Collaborating on Teams & Fixing Merge Conflicts',
+        duration: '20 min',
+        explanation:
+          'When two students edit the same line of a file, Git asks you to choose which version to keep. Knowing how to pull updates and resolve conflicts calmly is a superpower in hackathons and group projects.',
+        keyPoints: [
+          'Always run git pull before starting new work so your local copy stays synced with GitHub.',
+          'Merge conflict markers (<<<<<<<, =======, >>>>>>>) simply show "your change" vs "incoming change".',
+          'After choosing the right code and removing the markers, run git add and git commit to finish the merge.',
+        ],
+        practiceTip:
+          'Review how VS Code highlights Current Change vs Incoming Change with one-click Accept buttons.',
+      },
+      {
+        id: 'gt-4',
+        title: 'VS Code Shortcuts & Learning Faster with AI Tools',
+        duration: '20 min',
+        explanation:
+          'Modern developers combine strong fundamentals with fast editor habits and AI assistants—using AI to explain errors, generate quizzes, and review code while still truly understanding every line.',
+        keyPoints: [
+          'VS Code essentials: Ctrl + P (Quick Open file), Ctrl + Shift + F (Search all files), Ctrl + ` (Terminal).',
+          'Never blindly copy-paste code you cannot explain—ask AI to explain why a bug happened and test it yourself.',
+          'Keep a strong GitHub profile with pinned student projects and clean README files for internships.',
+        ],
+        practiceTip:
+          'Press Ctrl + P in VS Code right now and type "App.jsx" to jump straight to a file without touching your mouse.',
       },
     ],
   },
