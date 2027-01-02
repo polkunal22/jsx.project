@@ -66,10 +66,10 @@ function ContactSection() {
               <p>
                 <span className="font-bold text-white">Email Desk:</span>{' '}
                 <a
-                  href="mailto:polkunal22@gmail.com"
+                  href="mailto:polkunal24@gmail.com"
                   className="font-semibold text-[#F8C64A] underline decoration-[#F8C64A]/60 underline-offset-2 hover:text-white"
                 >
-                  polkunal22@gmail.com
+                  polkunal24@gmail.com
                 </a>
               </p>
             </div>
